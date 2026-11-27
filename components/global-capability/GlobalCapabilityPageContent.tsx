@@ -11,16 +11,26 @@ import {
   Target,
   Layers,
   Shield,
+  ShieldCheck,
   TrendingUp,
+  Clock,
+  Trophy,
 } from "lucide-react";
 import heroPattern from "@/assets/HomeSection/banner/group1.webp";
 import globalCapabilityTeam from "@/assets/about/global-capability-team.webp";
 import GlobalStandardsInteractive from "./GlobalStandardsInteractive";
+import PreparedForScaleCards from "./PreparedForScaleCards";
 import womenImage from "@/assets/about/women.webp";
 import definedKpisImage from "@/assets/branding/gemini_generate.webp";
 import visibilityImage from "@/assets/branding/visibility.webp";
 import influenceImage from "@/assets/branding/influence.webp";
 import authorityImage from "@/assets/branding/authority.webp";
+import globeImage from "@/assets/about/global-travel-globe.png";
+import worldMapTexture from "@/assets/about/world-map-texture.svg";
+import digitalMarketingImg from "@/assets/about/capability-digital-marketing.png";
+import webDevImg from "@/assets/about/capability-web-app.png";
+import brandingImg from "@/assets/about/capability-branding-systems.png";
+import beyondBordersBg from "@/assets/about/beyond-borders-bg.svg";
 
 export const metadata: Metadata = {
   title: "Global Capability | Brand Mindz",
@@ -47,22 +57,25 @@ const capabilityAreas = [
   {
     title: "Digital Marketing",
     description: "Focused on ROI, conversion efficiency, and long-term positioning.",
+    image: digitalMarketingImg,
   },
   {
     title: "Web & App Development",
     description: "Built for scalability, performance stability, and future growth.",
+    image: webDevImg,
   },
   {
     title: "Branding Systems",
     description: "Designed to maintain clarity and consistency across markets.",
+    image: brandingImg,
   },
 ];
 
 const reliabilityPrinciples = [
-  "Respecting timelines",
-  "Protecting brand equity",
-  "Addressing risks early",
-  "Owning outcomes",
+  { label: "Respecting timelines", icon: Clock },
+  { label: "Protecting brand equity", icon: Shield },
+  { label: "Addressing risks early", icon: TrendingUp },
+  { label: "Owning outcomes", icon: Trophy },
 ];
 
 const globalStandardsPoints = [
@@ -108,23 +121,31 @@ const scaleCapabilities = [
 const borderReadiness = [
   {
     title: "Time-Zone Awareness",
-    description: "Structured communication and delivery rhythms keep work moving reliably across regions.",
+    line1: "Time-Zone",
+    line2: "Awareness",
+    description: "Coordinated communication and execution across time zones.",
     icon: Globe,
   },
   {
     title: "Cultural Sensitivity",
-    description: "Market context and audience expectations inform how strategy and creative execution are adapted.",
+    line1: "Cultural",
+    line2: "Sensitivity",
+    description: "Market context and audience expectations.",
     icon: Target,
   },
   {
     title: "Platform Expertise",
-    description: "Our teams work across the platforms and systems required for scalable digital operations.",
+    line1: "Platform",
+    line2: "Expertise",
+    description: "Our teams work across the platforms and channels.",
     icon: Zap,
   },
   {
     title: "Regulatory Understanding",
-    description: "Risks and regional requirements are considered early, with preparation instead of reaction.",
-    icon: Shield,
+    line1: "Regulatory",
+    line2: "Understanding",
+    description: "Risks and regional requirements are covered.",
+    icon: ShieldCheck,
   },
 ];
 
@@ -296,72 +317,215 @@ export default function GlobalCapabilityPageContent() {
               </p>
             </div>
 
+            {/* Section 02 – Global Capability */}
             <article className="gc-card-rise gc-global-story">
-              <h2 className="gc-global-story-title">
-                <span>Global capability is not about location.</span>
-                <span>It is about standards.</span>
-              </h2>
+              {/* Top-Left Yellow Curved Accent */}
+              <div className="gc-corner-accent gc-corner-tl" aria-hidden="true">
+                <svg viewBox="0 0 160 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M 0 0 L 150 0 C 85 8 30 42 0 100 Z" fill="url(#gcYellowGradTL)" />
+                  <defs>
+                    <linearGradient id="gcYellowGradTL" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="#ffd400" />
+                      <stop offset="100%" stopColor="#ffaa00" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+
+              {/* Bottom-Right Yellow Curved Accent */}
+              <div className="gc-corner-accent gc-corner-br" aria-hidden="true">
+                <svg viewBox="0 0 160 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M 160 110 L 10 110 C 75 102 130 68 160 10 Z" fill="url(#gcYellowGradBR)" />
+                  <defs>
+                    <linearGradient id="gcYellowGradBR" x1="100%" y1="100%" x2="0%" y2="0%">
+                      <stop offset="0%" stopColor="#ffd400" />
+                      <stop offset="100%" stopColor="#ffaa00" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+
+              {/* Subtle Speaker Background Image with Dark Overlay */}
+              <div className="gc-global-story-bg" aria-hidden="true">
+                <Image
+                  src={authorityImage}
+                  alt=""
+                  fill
+                  className="gc-global-story-bg-img"
+                  sizes="(max-width: 1280px) 100vw, 1280px"
+                  priority={false}
+                />
+                <div className="gc-global-story-bg-overlay" />
+              </div>
+
+              {/* Left Column: Heading */}
+              <div className="gc-global-story-left">
+                <span className="gc-global-story-bar" aria-hidden="true" />
+                <h2 className="gc-global-story-title">
+                  <span>Global capability is</span>
+                  <span>not about location.</span>
+                  <span className="gc-global-story-highlight">It is about standards.</span>
+                </h2>
+              </div>
+
+              {/* Thin Vertical Divider (Desktop) */}
+              <div className="gc-global-story-divider" aria-hidden="true" />
+
+              {/* Right Column: Description & Callout */}
               <div className="gc-global-story-copy">
-                <p>
+                <p className="gc-global-story-desc">
                   We operate as a performance-led digital marketing, web development, and branding partner for businesses that demand structured execution and measurable growth. Our systems are built to support multi-market operations, scalable campaigns, and consistent brand positioning across regions.
                 </p>
-                <p className="gc-global-story-closing">
-                  We are not a local agency attempting expansion. We are a global-ready organization by design.
-                </p>
+                <div className="gc-global-story-callout">
+                  <span className="gc-global-story-callout-icon" aria-hidden="true">
+                    <Globe size={32} strokeWidth={1.8} />
+                  </span>
+                  <div className="gc-global-story-callout-text">
+                    <p>We are not a local agency attempting expansion.</p>
+                    <p>We are a global-ready organization by design.</p>
+                  </div>
+                </div>
               </div>
             </article>
           </div>
         </section>
 
-        {/* Capability Travel Section */}
+        {/* Section 03 – Capability Travel Section with Premium Team Image Card */}
         <section className="gc-travel-section">
           <Image src={heroPattern} alt="" aria-hidden className="gc-travel-pattern" />
           <div className="gc-container gc-travel-layout">
-            <div className="gc-travel-image">
-              <Image
-                src={globalCapabilityTeam}
-                alt="Global team collaborating on strategy and measurable execution"
-                fill
-                className="object-cover object-center"
-                sizes="(max-width: 1200px) 90vw, 1180px"
-              />
+            {/* Section 03 – Team Image Container */}
+            <div className="gc-travel-image-card">
+              {/* Top-Left Yellow Curved Accent */}
+              <div className="gc-corner-accent gc-corner-tl" aria-hidden="true">
+                <svg viewBox="0 0 160 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M 0 0 L 150 0 C 85 8 30 42 0 100 Z" fill="url(#gcYellowGradTL3)" />
+                  <defs>
+                    <linearGradient id="gcYellowGradTL3" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="#ffd400" />
+                      <stop offset="100%" stopColor="#ffaa00" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+
+              {/* Bottom-Right Yellow Curved Accent */}
+              <div className="gc-corner-accent gc-corner-br" aria-hidden="true">
+                <svg viewBox="0 0 160 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M 160 110 L 10 110 C 75 102 130 68 160 10 Z" fill="url(#gcYellowGradBR3)" />
+                  <defs>
+                    <linearGradient id="gcYellowGradBR3" x1="100%" y1="100%" x2="0%" y2="0%">
+                      <stop offset="0%" stopColor="#ffd400" />
+                      <stop offset="100%" stopColor="#ffaa00" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+
+              {/* Team Collaboration Image */}
+              <div className="gc-travel-image-media">
+                <Image
+                  src={globalCapabilityTeam}
+                  alt="Global team collaborating on strategy and measurable execution"
+                  fill
+                  className="gc-travel-image-img"
+                  sizes="(max-width: 1280px) 90vw, 1280px"
+                  priority={false}
+                />
+              </div>
+
+              {/* Right Side Fade to White */}
+              <div className="gc-travel-image-fade" aria-hidden="true" />
+
+              {/* Right Side Yellow Horizontal Accent Bar */}
+              <span className="gc-travel-image-bar" aria-hidden="true" />
             </div>
-            <div className="gc-travel-heading">
-              <p className="gc-travel-eyebrow">Capability That Travels</p>
-              <h2 className="gc-travel-title">
-                Markets differ. Cultures differ.
-                <span>Execution principles remain constant.</span>
-              </h2>
+
+            {/* Section 04 – Capability That Travels Content Panel */}
+            <div className="gc-travel-content-card">
+              {/* Subtle Light-Grey World Map Texture Background */}
+              <div className="gc-travel-map-bg" aria-hidden="true">
+                <Image
+                  src={worldMapTexture}
+                  alt=""
+                  fill
+                  className="gc-travel-map-img"
+                  sizes="(max-width: 1280px) 100vw, 1280px"
+                  priority={false}
+                />
+              </div>
+
+              {/* Left Column: Heading */}
+              <div className="gc-travel-heading-col">
+                <p className="gc-travel-eyebrow">
+                  <span className="gc-travel-eyebrow-bar" aria-hidden="true" />
+                  Capability That Travels
+                </p>
+                <h2 className="gc-travel-title">
+                  <span>Markets differ.</span>
+                  <span>Cultures differ.</span>
+                  <span className="gc-travel-highlight">Execution principles</span>
+                  <span className="gc-travel-highlight">remain constant.</span>
+                </h2>
+              </div>
+
+              {/* Center: Thin Vertical Yellow Divider */}
+              <div className="gc-travel-divider" aria-hidden="true" />
+
+              {/* Middle Column: Copy */}
+              <div className="gc-travel-copy-col">
+                <p className="gc-travel-copy">
+                  Clear objectives, defined timelines, measurable outcomes, and transparent reporting form the foundation of every engagement we undertake. Global brands trust Brand Mindz because our delivery is predictable.
+                </p>
+              </div>
+
+              {/* Right Column: Globe Image Card */}
+              <div className="gc-travel-globe-col">
+                <div className="gc-travel-globe-card">
+                  <Image
+                    src={globeImage}
+                    alt="Realistic 3D globe with illuminated golden global connection lines"
+                    fill
+                    className="gc-travel-globe-img"
+                    sizes="(max-width: 900px) 100vw, 360px"
+                    priority={false}
+                  />
+                </div>
+              </div>
             </div>
-            <p className="gc-travel-copy">Clear objectives, defined timelines, measurable outcomes, and transparent reporting form the foundation of every engagement we undertake. Global brands trust Brand Mindz because our delivery is predictable.</p>
           </div>
         </section>
 
-        {/* Prepared for Scale Section */}
+        {/* Section 05 – Prepared for Scale Section */}
         <section className="gc-section gc-scale-section">
           <div className="gc-container">
             <div className="gc-scale-panel">
-              <SectionIntro
-                eyebrow="Prepared for Scale"
-                title="When capability is embedded into culture, scale becomes sustainable."
-                text="Growth introduces complexity. Campaigns expand, platforms multiply, and expectations rise. Our internal Growth Accelerator Program ensures that quality standards are defined before execution begins."
-              />
-              <div className="gc-scale-grid grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-                {scaleCapabilities.map(({ title, description, image }) => (
-                  <article key={title} className="gc-scale-card">
-                    <Image
-                      src={image}
-                      alt=""
-                      fill
-                      className="gc-scale-card-image"
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    />
-                    <span className="gc-scale-card-overlay" aria-hidden="true" />
-                    <h3 className="gc-scale-card-title">{title}</h3>
-                    <p className="gc-scale-card-text">{description}</p>
-                  </article>
-                ))}
+              {/* Premium 2-Column Section Header */}
+              <div className="gc-scale-header-panel">
+                <div className="gc-scale-header-left">
+                  <p className="gc-scale-eyebrow">
+                    <span className="gc-scale-eyebrow-bar" aria-hidden="true" />
+                    Prepared for Scale
+                  </p>
+                  <h2 className="gc-scale-header-title">
+                    <span>When capability is embedded into</span>
+                    <span>
+                      culture, <span className="gc-scale-highlight">scale becomes sustainable.</span>
+                    </span>
+                  </h2>
+                </div>
+
+                <div className="gc-scale-divider" aria-hidden="true" />
+
+                <div className="gc-scale-header-right">
+                  <p className="gc-scale-header-desc">
+                    Growth introduces complexity. Campaigns expand, platforms multiply, and expectations rise. Our internal Growth Accelerator Program ensures that quality standards are defined before execution begins.
+                  </p>
+                </div>
               </div>
+
+              {/* Six 3D Interactive Flip Cards */}
+              <PreparedForScaleCards capabilities={scaleCapabilities} />
             </div>
           </div>
         </section>
@@ -369,22 +533,41 @@ export default function GlobalCapabilityPageContent() {
         {/* Performance-Driven Section */}
         <section className="gc-section gc-performance-section bg-white">
           <div className="gc-container">
-            <SectionIntro
-              eyebrow="A Performance-Driven Digital Partner"
-              title="We deliver across three integrated capability areas."
-            />
+            {/* Centered section heading with flanking yellow lines + yellow "capability areas." */}
+            <div className="gc-section-intro gc-perf-intro">
+              <p className="gc-perf-eyebrow">
+                <span className="gc-perf-eyebrow-line" aria-hidden="true" />
+                A Performance-Driven Digital Partner
+                <span className="gc-perf-eyebrow-line" aria-hidden="true" />
+              </p>
+              <h2 className="gc-perf-title">
+                We deliver across three integrated{" "}
+                <span className="gc-perf-title-highlight">capability areas.</span>
+              </h2>
+            </div>
 
-            <div className="gc-capability-grid grid gap-8 lg:grid-cols-3">
-              {capabilityAreas.map(({ title, description }) => (
-                <article
-                  key={title}
-                  className="gc-capability-card"
-                >
-                  <div className="gc-capability-icon">
-                    <Layers size={32} />
+            <div className="gc-capability-grid grid gap-5 lg:grid-cols-3">
+              {capabilityAreas.map(({ title, description, image }) => (
+                <article key={title} className="gc-capability-card">
+                  {/* Left content column */}
+                  <div className="gc-capability-content">
+                    <div className="gc-capability-icon">
+                      <Layers size={24} />
+                    </div>
+                    <h3 className="gc-capability-title">{title}</h3>
+                    <p className="gc-capability-text">{description}</p>
                   </div>
-                  <h3 className="gc-capability-title">{title}</h3>
-                  <p className="gc-capability-text">{description}</p>
+                  {/* Right image column with internal left-fade */}
+                  <div className="gc-capability-img-col" aria-hidden="true">
+                    <div className="gc-capability-img-fade" />
+                    <Image
+                      src={image}
+                      alt={title}
+                      fill
+                      className="gc-capability-img"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    />
+                  </div>
                 </article>
               ))}
             </div>
@@ -394,32 +577,96 @@ export default function GlobalCapabilityPageContent() {
         {/* Reliability Section */}
         <section className="gc-section gc-reliability-section bg-white">
           <div className="gc-container">
-            <SectionIntro
-              eyebrow="Reliability as a Core Principle"
-              title="Large-scale brands do not look for vendors. They look for reliability."
-              text="Reliability means respecting timelines, protecting brand equity, addressing risks early, and owning outcomes. Our processes provide performance visibility at every stage."
-            />
+            <div className="gc-reliability-panel">
+              {/* Subtle world map background */}
+              <div className="gc-reliability-map-bg" aria-hidden="true">
+                <Image
+                  src={worldMapTexture}
+                  alt=""
+                  fill
+                  className="gc-reliability-map-img"
+                />
+              </div>
 
-            <PointGrid items={reliabilityPrinciples} />
+              {/* Eyebrow */}
+              <p className="gc-reliability-eyebrow">
+                <span className="gc-reliability-eyebrow-line" aria-hidden="true" />
+                Reliability as a Core Principle
+                <span className="gc-reliability-eyebrow-line" aria-hidden="true" />
+              </p>
+
+              {/* Two-line heading */}
+              <h2 className="gc-reliability-title">
+                <span>Large-scale brands do not look for vendors.</span>
+                <span className="gc-reliability-highlight">They look for reliability.</span>
+              </h2>
+
+              {/* Description */}
+              <p className="gc-reliability-desc">
+                Reliability means respecting timelines, protecting brand equity, addressing risks early, and owning outcomes. Our processes provide performance visibility at every stage.
+              </p>
+
+              {/* Four principle pills */}
+              <div className="gc-reliability-pills">
+                {reliabilityPrinciples.map(({ label, icon: Icon }) => (
+                  <div key={label} className="gc-reliability-pill">
+                    <span className="gc-reliability-pill-icon">
+                      <Icon size={16} strokeWidth={2.5} />
+                    </span>
+                    <span>{label}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
         {/* Beyond Borders Section */}
-        <section className="gc-section gc-readiness-section bg-[#2a2a2a]">
-          <div className="gc-container ">
-            <SectionIntro
-              eyebrow="Beyond Borders. Beyond Excuses."
-              title="Global operations demand maturity and preparation."
-              text="Operating across markets requires time-zone awareness, cultural sensitivity, platform expertise, and regulatory understanding. We approach these variables with preparation, not reaction."
-              dark
+        <section className="gc-section gc-readiness-section">
+          {/* Subtle Dotted World Map & Glowing Golden Orbital Curves */}
+          <div className="gc-readiness-bg" aria-hidden="true">
+            <Image
+              src={beyondBordersBg}
+              alt=""
+              fill
+              className="gc-readiness-bg-img"
+              priority={false}
             />
+          </div>
 
-            <div className="gc-readiness-grid grid gap-6 sm:grid-cols-2 lg:grid-cols-4 ">
-              {borderReadiness.map(({ title, description, icon: Icon }) => (
+          <div className="gc-container">
+            <div className="gc-readiness-intro">
+              <p className="gc-readiness-eyebrow">
+                <span className="gc-readiness-eyebrow-line" aria-hidden="true" />
+                Beyond Borders. Beyond Excuses.
+                <span className="gc-readiness-eyebrow-line" aria-hidden="true" />
+              </p>
+              <h2 className="gc-readiness-title">
+                <span>Global operations demand</span>
+                <span>
+                  <span className="gc-readiness-highlight">maturity</span> and{" "}
+                  <span className="gc-readiness-highlight">preparation.</span>
+                </span>
+              </h2>
+              <p className="gc-readiness-desc">
+                Operating across markets requires time-zone awareness, cultural sensitivity, platform expertise, and regulatory understanding. We approach these variables with preparation, not reaction.
+              </p>
+            </div>
+
+            <div className="gc-readiness-grid grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {borderReadiness.map(({ title, line1, line2, description, icon: Icon }) => (
                 <article key={title} className="gc-readiness-card">
-                  <Icon className="gc-readiness-icon" size={30} />
-                  <h3 className="gc-readiness-title font-extrabold">{title}</h3>
-                  <p className="gc-readiness-text">{description}</p>
+                  <div className="gc-readiness-card-content">
+                    <div className="gc-readiness-icon-circle">
+                      <Icon size={20} strokeWidth={2.4} />
+                    </div>
+                    <h3 className="gc-readiness-card-title">
+                      <span>{line1}</span>
+                      <span>{line2}</span>
+                    </h3>
+                    <span className="gc-readiness-card-bar" aria-hidden="true" />
+                    <p className="gc-readiness-card-desc">{description}</p>
+                  </div>
                 </article>
               ))}
             </div>

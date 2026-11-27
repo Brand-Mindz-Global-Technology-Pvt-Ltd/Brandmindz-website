@@ -50,7 +50,18 @@ export const metadata: Metadata = {
   },
 };
 
-const wellnessPolicies = [
+type WellnessPolicy = {
+  title: string;
+  text: string;
+  preQuote?: string[];
+  leadIn?: string;
+  quote?: string;
+  icon: typeof HeartHandshake | typeof Sparkles | typeof Users;
+  points: string[];
+  closing: string[];
+};
+
+const wellnessPolicies: WellnessPolicy[] = [
   {
     title: "Monthly Wellness WFH Day",
     text: "Every female team member is entitled to one “No-Questions-Asked” Wellness WFH day per month. On this day:",
@@ -423,61 +434,149 @@ export default function WorkCulturePageContent() {
           </div>
         </section>
 
-        <section className="wc-section bg-white">
+        <section className="wc-women-section">
           <div className="wc-container">
-            <div className="wc-section-intro">
-              <h2 className="wc-section-intro-title text-[clamp(2.35rem,4vw,3.75rem)] font-extrabold leading-[1.12] tracking-[-0.045em]">
-                70% of Our Team Are Women And That Is Not a Coincidence
+            {/* 1. Main Heading Section */}
+            <div className="wc-women-hero">
+              <h2 className="wc-women-hero-title">
+                70% of Our Team Are Women<br />
+                And That Is Not a Coincidence
               </h2>
-              <p className="wc-women-intro-text mx-auto mt-6 max-w-3xl text-[clamp(1.15rem,1.6vw,1.45rem)] font-semibold leading-relaxed text-zinc-600">
+              <p className="wc-women-hero-subtitle">
                 Today, more than 70% of our workforce are women professionals.
               </p>
+              <div className="wc-women-hero-underline" aria-hidden="true" />
             </div>
 
-            <div className="wc-women-story">
-              <div className="wc-women-story-image">
+            {/* 2. Main Split Layout */}
+            <div className="wc-women-split-card">
+              {/* Left Column – Existing Woman Image */}
+              <div className="wc-women-image-col">
                 <Image
                   src={womenStoryImage}
-                  alt="Woman professional"
+                  alt="Woman professional at Brand Mindz"
                   fill
-                  className="object-cover object-center"
-                  sizes="(max-width: 900px) 100vw, 50vw"
+                  className="wc-women-portrait-img"
+                  sizes="(max-width: 900px) 100vw, 45vw"
+                  priority
                 />
               </div>
 
-              <div className="wc-women-story-content">
-                <div className="wc-women-story-item">
-                  <span className="wc-women-story-icon" aria-hidden="true"><Users size={38} /></span>
-                  <p>
-                    <strong>Not because it looks good.<br />Not because it is trendy.</strong>
-                    Because we believe when women are supported properly, organizations become stronger.
-                  </p>
+              {/* Right Column – Dark Charcoal Content Panel */}
+              <div className="wc-women-content-col">
+                {/* 01 */}
+                <div className="wc-women-point">
+                  <div className="wc-women-point-left">
+                    <span className="wc-women-point-num">01</span>
+                    <span className="wc-women-point-sep" aria-hidden="true" />
+                    <span className="wc-women-point-icon" aria-hidden="true">
+                      <Users size={30} strokeWidth={2.2} />
+                    </span>
+                  </div>
+                  <div className="wc-women-point-body">
+                    <h3 className="wc-women-point-heading">
+                      Not because it looks good.<br />
+                      Not because it is trendy.
+                    </h3>
+                    <p className="wc-women-point-desc">
+                      Because we believe when women are supported properly, organizations become stronger.
+                    </p>
+                  </div>
                 </div>
 
-                <div className="wc-women-story-item">
-                  <span className="wc-women-story-icon" aria-hidden="true"><HeartHandshake size={38} /></span>
-                  <p>
-                    <strong>We don’t treat empowerment as a marketing campaign.</strong>
-                    We built policies that make real life easier.
-                  </p>
+                <div className="wc-women-card-divider" aria-hidden="true" />
+
+                {/* 02 */}
+                <div className="wc-women-point">
+                  <div className="wc-women-point-left">
+                    <span className="wc-women-point-num">02</span>
+                    <span className="wc-women-point-sep" aria-hidden="true" />
+                    <span className="wc-women-point-icon" aria-hidden="true">
+                      <HeartHandshake size={30} strokeWidth={2.2} />
+                    </span>
+                  </div>
+                  <div className="wc-women-point-body">
+                    <h3 className="wc-women-point-heading">
+                      We don&apos;t treat empowerment as a marketing campaign.
+                    </h3>
+                    <p className="wc-women-point-desc">
+                      We built policies that make real life easier.
+                    </p>
+                  </div>
                 </div>
 
-                <div className="wc-women-story-item">
-                  <span className="wc-women-story-icon" aria-hidden="true"><Sparkles size={38} /></span>
-                  <p>
-                    <strong>If someone needs a Wellness WFH day, she doesn’t need to explain.</strong>
-                    She simply says:
-                    <span className="wc-women-story-quote">“I’m taking my Wellness WFH today. I’m online.”</span>
-                    No justification.<br />No guilt.<br />No questions.
-                  </p>
+                <div className="wc-women-card-divider" aria-hidden="true" />
+
+                {/* 03 */}
+                <div className="wc-women-point">
+                  <div className="wc-women-point-left">
+                    <span className="wc-women-point-num">03</span>
+                    <span className="wc-women-point-sep" aria-hidden="true" />
+                    <span className="wc-women-point-icon" aria-hidden="true">
+                      <Sparkles size={30} strokeWidth={2.2} />
+                    </span>
+                  </div>
+                  <div className="wc-women-point-body">
+                    <h3 className="wc-women-point-heading">
+                      If someone needs a Wellness WFH day, she doesn&apos;t need to explain.
+                    </h3>
+                    <p className="wc-women-point-intro">
+                      She simply says:
+                    </p>
+                    <div className="wc-women-quote-pill">
+                      &ldquo;I&apos;m taking my Wellness WFH today. I&apos;m online.&rdquo;
+                    </div>
+                    <p className="wc-women-point-footer">
+                      No justification. No guilt. No questions.
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <div className="wc-women-story-footer">
-              <p>We maintain a comfort kit in the office because small details matter.</p>
-              <p>We created the Power Girls Team not for optics, but to create a safe internal circle for mentorship, support, and growth.</p>
-              <p>Trust is not written. It is practiced.</p>
+            {/* 3. Comfort Kit and Power Girls Section */}
+            <div className="wc-women-perks-row">
+              {/* Left – Brand Mindz Comfort Kit */}
+              <div className="wc-women-perk-item">
+                <div className="wc-women-perk-icon-wrap" aria-hidden="true">
+                  <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#FFC900" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="6" y="14" width="36" height="26" rx="5" />
+                    <path d="M17 14V10a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4" />
+                    <line x1="6" y1="24" x2="19" y2="24" />
+                    <line x1="29" y1="24" x2="42" y2="24" />
+                    <rect x="19" y="21" width="10" height="6" rx="2" fill="none" />
+                  </svg>
+                </div>
+                <p className="wc-women-perk-text">
+                  We maintain a comfort kit in the office because small details matter.
+                </p>
+              </div>
+
+              {/* Vertical divider on desktop */}
+              <div className="wc-women-perks-divider" aria-hidden="true" />
+
+              {/* Right – Power Girls Team */}
+              <div className="wc-women-perk-item">
+                <div className="wc-women-perk-icon-wrap" aria-hidden="true">
+                  <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#FFC900" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="20" cy="16" r="6" />
+                    <path d="M10 38v-3a8 8 0 0 1 8-8h4a8 8 0 0 1 8 8v3" />
+                    <circle cx="34" cy="18" r="5" />
+                    <path d="M30 28a7 7 0 0 1 8 7v3" />
+                  </svg>
+                </div>
+                <p className="wc-women-perk-text">
+                  We created the Power Girls Team not for optics, but to create a safe internal circle for mentorship, support, and growth.
+                </p>
+              </div>
+            </div>
+
+            {/* 4. Closing Statement */}
+            <div className="wc-women-closing">
+              <h3 className="wc-women-closing-text">
+                Trust is not written. It is practiced.
+              </h3>
+              <div className="wc-women-closing-underline" aria-hidden="true" />
             </div>
 
             <div className="wc-wellness-tabs">

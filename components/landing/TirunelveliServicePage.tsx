@@ -1,10 +1,11 @@
 import Link from "next/link";
 import Image from "next/image";
-import seoImage from "@/assets/tirunelveli/seo.webp";
+import seoImage from "@/assets/tirunelveli/seo-analytics-laptop.webp";
 import brandingImage from "@/assets/tirunelveli/branding-concept.webp";
 import performanceMarketingImage from "@/assets/tirunelveli/performance-marketing.webp";
-import socialMediaImage from "@/assets/tirunelveli/social-media-marketing.webp";
-import chatgptAdsImage from "@/assets/tirunelveli/chatgpt_ads_poster.webp";
+import socialMediaImage from "@/assets/tirunelveli/tirunelveli-social-media.webp";
+import aiPoweredAdsImage from "@/assets/tirunelveli/ai-powered-ads.webp";
+import webdevWhyLaptopImage from "@/assets/tirunelveli/brandmindz-laptop.webp";
 import { FaBolt } from "react-icons/fa6";
 import { FaBullhorn, FaChartLine, FaLightbulb, FaRocket, FaSearch } from "react-icons/fa";
 import { FiChevronRight } from "react-icons/fi";
@@ -210,8 +211,7 @@ export function TirunelveliServicePage({
   const isPerformancePage = /performance/i.test(heroTitle);
   const isSmmPage = /social media/i.test(heroTitle);
   const isWebDevelopmentPage = /web development/i.test(heroTitle);
-  const isChatgptPage = /chatgpt/i.test(heroTitle);
-  const featuredImage = isSeoPage
+  const isChatgptPage = /chatgpt/i.test(heroTitle);  const featuredImage = isSeoPage
     ? seoImage
     : isBrandingPage
       ? brandingImage
@@ -220,7 +220,7 @@ export function TirunelveliServicePage({
         : isSmmPage
           ? socialMediaImage
           : isChatgptPage
-            ? chatgptAdsImage
+            ? aiPoweredAdsImage
             : undefined;
 
   const hasSplitSuffix = Boolean(heroTagline && heroSuffix.includes(" "));
@@ -276,7 +276,7 @@ export function TirunelveliServicePage({
           ) : heroTagline ? (
             <FadeIn delay={0.28}><p className="tn-service-hero-tagline"><span className="text-grey">{heroTagline.beforeHighlight}</span>{" "}<span className="text-yellow">{heroTagline.highlight}</span></p></FadeIn>
           ) : null}
-          <FadeIn delay={0.35}><div className="bm-hero-action bm-tvl-hero-action"><Link href="/contact" className="bm-hero-btn"><span className="bm-hero-btn__icon"><FiChevronRight /></span><span className="bm-hero-btn__text">Talk to a <strong>{heroTitle} Specialist</strong></span></Link></div></FadeIn>
+          <FadeIn delay={0.35}><div className="bm-hero-action bm-tvl-hero-action"><Link href="/contact" className="bm-hero-btn"><span className="bm-hero-btn__icon"><FiChevronRight /></span><span className="bm-hero-btn__text">{isPerformancePage || isWebDevelopmentPage || isSmmPage ? "Talk\u00a0to\u00a0a " : "Talk to a "}<strong>{heroTitle} Specialist</strong></span></Link></div></FadeIn>
           <div className="bm-tvl-hero-logos"><LogoNewsTicker /></div>
         </section>
       )}
@@ -286,21 +286,59 @@ export function TirunelveliServicePage({
           <div className="tn-service-intro__panel">
             <div className="tn-service-intro__headline">
               <span className="tn-service-intro__eyebrow">{heroTitle}</span>
-              <h2>{introTitle}</h2>
+              {isSmmPage ? (
+                <h2>
+                  Don&apos;t Just Post.<br />
+                  Build a Presence <span className="text-yellow">That Works.</span>
+                </h2>
+              ) : (
+                <h2>{introTitle}</h2>
+              )}
               {isSeoPage && <SeoDashboardIllustration />}
               <div className="tn-service-intro__signals" aria-hidden="true">
                 <span>Strategy-led</span><span>Built for growth</span>
               </div>
               {isSmmPage && (
-                <div className="tn-service-intro__media">
-                  <Image
-                    src={socialMediaImage}
-                    alt={`${heroTitle} in Tirunelveli`}
-                    className="tn-service-intro__img"
-                    sizes="(max-width: 900px) 100vw, 480px"
-                    priority={false}
-                  />
-                </div>
+                <>
+                  <div className="tn-service-intro__media">
+                    <Image
+                      src={socialMediaImage}
+                      alt={`${heroTitle} in Tirunelveli`}
+                      className="tn-service-intro__img"
+                      sizes="(max-width: 900px) 100vw, 480px"
+                      priority={false}
+                    />
+                  </div>
+                  <div className="tn-smm-benefits" aria-label="Key benefits">
+                    <div className="tn-smm-benefit">
+                      <span className="tn-smm-benefit__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18" /><polyline points="17 6 23 6 23 12" /></svg>
+                      </span>
+                      <span className="tn-smm-benefit__label">Increase<br />Brand Awareness</span>
+                    </div>
+                    <span className="tn-smm-benefit__divider" aria-hidden="true" />
+                    <div className="tn-smm-benefit">
+                      <span className="tn-smm-benefit__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
+                      </span>
+                      <span className="tn-smm-benefit__label">Build<br />Engagement</span>
+                    </div>
+                    <span className="tn-smm-benefit__divider" aria-hidden="true" />
+                    <div className="tn-smm-benefit">
+                      <span className="tn-smm-benefit__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>
+                      </span>
+                      <span className="tn-smm-benefit__label">Drive<br />Traffic</span>
+                    </div>
+                    <span className="tn-smm-benefit__divider" aria-hidden="true" />
+                    <div className="tn-smm-benefit">
+                      <span className="tn-smm-benefit__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.63 3.42 2 2 0 0 1 3.6 1.26h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.85a16 16 0 0 0 6 6l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16z" /></svg>
+                      </span>
+                      <span className="tn-smm-benefit__label">Get<br />More Leads</span>
+                    </div>
+                  </div>
+                </>
               )}
               {isChatgptPage && introCopy.length > 2 && (
                 <div className="tn-service-intro__copy tn-service-intro__headline-copy">
@@ -311,11 +349,34 @@ export function TirunelveliServicePage({
             <div className="tn-service-intro__content">
               <p className="tn-service-intro__label">Brand Mindz Global · Tirunelveli</p>
               <div className="tn-service-intro__copy">
-                {(isChatgptPage && introCopy.length > 2 ? introCopy.slice(2) : introCopy).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                {isSmmPage ? (
+                  <>
+                    <p key={introCopy[0]}>{introCopy[0]}</p>
+                    {introCopy[1] && (
+                      <div className="tn-smm-info-card" aria-label="Key insight">
+                        <span className="tn-smm-info-card__icon" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M9 18h6" />
+                            <path d="M10 22h4" />
+                            <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14" />
+                          </svg>
+                        </span>
+                        <p>
+                          That is why social media management is about <strong className="text-yellow">much more</strong> than simply publishing posts.
+                        </p>
+                      </div>
+                    )}
+                    {introCopy.slice(2).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                  </>
+                ) : (
+                  (isChatgptPage && introCopy.length > 2 ? introCopy.slice(2) : introCopy).map((paragraph) => <p key={paragraph}>{paragraph}</p>)
+                )}
               </div>
               <Link href="/contact" className="tn-service-intro__cta">
-                {introCta?.replace(/[\[\]]/g, "").trim() || "Talk to a Growth Specialist"}
-                <FiChevronRight />
+                <span>{introCta?.replace(/[\[\]]/g, "").trim() || "Talk to a Growth Specialist"}</span>
+                <span className="tn-service-intro__cta-icon" aria-hidden="true">
+                  <FiChevronRight />
+                </span>
               </Link>
             </div>
             <span className="tn-service-intro__glow tn-service-intro__glow--one" aria-hidden="true" />
@@ -326,7 +387,74 @@ export function TirunelveliServicePage({
 
       {serviceSection && <section className="bm-tvl-section tn-service-offerings-section"><FadeIn direction="up"><div className="bm-tvl-section-header"><span className="bm-tvl-badge">What We Offer</span><h2 className="bm-tvl-title">{serviceSection.title}</h2>{serviceSection.paragraphs.map((paragraph) => <p className="bm-tvl-desc" key={paragraph}>{paragraph}</p>)}</div></FadeIn><DetailCards details={serviceSection.details} variant="service" /></section>}
 
-      {whySection && <section className="bm-tvl-section--grey"><div className="bm-tvl-inner"><FadeIn direction="up"><div className="bm-tvl-section-header bm-tvl-section-header--center"><span className="bm-tvl-badge">Our Advantage</span><h2 className="bm-tvl-title">{whySection.title}</h2>{whySection.paragraphs.map((paragraph) => <p className="bm-tvl-desc tn-service-centered-desc" key={paragraph}>{paragraph}</p>)}</div></FadeIn><DetailCards details={whySection.details} variant="why" /></div></section>}
+      {whySection && (
+        isSmmPage ? (
+          <section className="tn-service-why-smm">
+            <div className="tn-service-why-smm__inner">
+              <FadeIn direction="up">
+                <div className="tn-why-smm-header">
+                  <div className="tn-why-smm-badge-row">
+                    <span className="tn-why-smm-line" aria-hidden="true" />
+                    <span className="tn-why-smm-badge">Our Advantage</span>
+                    <span className="tn-why-smm-line" aria-hidden="true" />
+                  </div>
+                  <h2 className="tn-why-smm-title">
+                    Why Choose Brand Mindz Global for<br />
+                    Social Media <span className="text-yellow">Management?</span>
+                  </h2>
+                </div>
+              </FadeIn>
+
+              <FadeIn direction="up" delay={0.15}>
+                <div className="tn-why-smm-content-grid">
+                  <div className="tn-why-smm-col tn-why-smm-col--left">
+                    {whySection.paragraphs.slice(0, 2).map((paragraph) => (
+                      <p key={paragraph}>{paragraph}</p>
+                    ))}
+                  </div>
+
+                  <div className="tn-why-smm-divider" aria-hidden="true">
+                    <span className="tn-why-smm-divider__line" />
+                    <span className="tn-why-smm-divider__accent" />
+                    <span className="tn-why-smm-divider__line" />
+                  </div>
+
+                  <div className="tn-why-smm-col tn-why-smm-col--right">
+                    {whySection.paragraphs.slice(2).map((paragraph) => (
+                      <p key={paragraph}>{paragraph}</p>
+                    ))}
+                  </div>
+                </div>
+              </FadeIn>
+
+
+
+              {whySection.details && whySection.details.length > 0 && (
+                <FadeIn direction="up" delay={0.35}>
+                  <div className="tn-why-smm-large-cards">
+                    <DetailCards details={whySection.details} variant="why" />
+                  </div>
+                </FadeIn>
+              )}
+            </div>
+          </section>
+        ) : (
+          <section className="bm-tvl-section--grey">
+            <div className="bm-tvl-inner">
+              <FadeIn direction="up">
+                <div className="bm-tvl-section-header bm-tvl-section-header--center">
+                  <span className="bm-tvl-badge">Our Advantage</span>
+                  <h2 className="bm-tvl-title">{whySection.title}</h2>
+                  {whySection.paragraphs.map((paragraph) => (
+                    <p className="bm-tvl-desc tn-service-centered-desc" key={paragraph}>{paragraph}</p>
+                  ))}
+                </div>
+              </FadeIn>
+              <DetailCards details={whySection.details} variant="why" />
+            </div>
+          </section>
+        )
+      )}
 
       {articleSections.map((section, index) => {
         const isFaq = /frequently asked/i.test(section.title);
@@ -344,6 +472,143 @@ export function TirunelveliServicePage({
 
         const isFirstEditorial = index === 0;
         const isRankingsSection = /better google rankings|what can a strong brand|social media management vs|who can benefit|how long does social media|build a brand people/i.test(section.title);
+        const isSmmReadySection = isSmmPage && /ready to build a social media presence/i.test(section.title);
+
+        if (isSmmReadySection) {
+          const bannerText = section.paragraphs[0];
+          const introText = section.paragraphs[1];
+          const point1Text = section.paragraphs[2];
+          const point2Text = section.paragraphs[3];
+          const point3Text = section.paragraphs[4];
+
+          return (
+            <section className="tn-service-ready-smm-section" key={section.title}>
+              <FadeIn direction="up">
+                <div className="tn-ready-smm-container">
+                  {/* TOP: TWO COLUMNS */}
+                  <div className="tn-ready-smm-top">
+                    {/* Left Column */}
+                    <div className="tn-ready-smm-left">
+                      <span className="tn-ready-smm-accent-bar" aria-hidden="true" />
+                      <div className="tn-ready-smm-badge-row">
+                        <span className="tn-ready-smm-badge">Brand Mindz Global</span>
+                      </div>
+
+                      <h2 className="tn-ready-smm-title">
+                        Ready to Build a<br />
+                        <span className="text-yellow">Social Media Presence</span><br />
+                        That Works?
+                      </h2>
+
+                      <span className="tn-ready-smm-underline" aria-hidden="true" />
+
+                      <p className="tn-ready-smm-subtitle">
+                        Let&apos;s turn your social media into a powerful platform for growth, engagement, and success.
+                      </p>
+                    </div>
+
+                    {/* Divider */}
+                    <div className="tn-ready-smm-divider" aria-hidden="true" />
+
+                    {/* Right Column */}
+                    <div className="tn-ready-smm-right">
+                      {introText && (
+                        <p className="tn-ready-smm-intro">{introText}</p>
+                      )}
+
+                      <div className="tn-ready-smm-rows">
+                        {point1Text && (
+                          <div className="tn-ready-smm-row">
+                            <div className="tn-ready-smm-row__icon" aria-hidden="true">
+                              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                <line x1="18" y1="20" x2="18" y2="10" />
+                                <line x1="12" y1="20" x2="12" y2="4" />
+                                <line x1="6" y1="20" x2="6" y2="14" />
+                                <polyline points="4 8 10 2 16 6 22 2" />
+                                <polyline points="18 2 22 2 22 6" />
+                              </svg>
+                            </div>
+                            <div className="tn-ready-smm-row__content">
+                              <h3 className="tn-ready-smm-row__title">Review Your Existing Presence</h3>
+                              <p className="tn-ready-smm-row__desc">{point1Text}</p>
+                            </div>
+                          </div>
+                        )}
+
+                        <div className="tn-ready-smm-row-divider" aria-hidden="true" />
+
+                        {point2Text && (
+                          <div className="tn-ready-smm-row">
+                            <div className="tn-ready-smm-row__icon" aria-hidden="true">
+                              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                <polyline points="16 3 21 3 21 8" />
+                                <line x1="4" y1="20" x2="21" y2="3" />
+                                <polyline points="21 16 21 21 16 21" />
+                                <line x1="15" y1="15" x2="21" y2="21" />
+                                <line x1="4" y1="4" x2="9" y2="9" />
+                              </svg>
+                            </div>
+                            <div className="tn-ready-smm-row__content">
+                              <h3 className="tn-ready-smm-row__title">Avoid Random Posts</h3>
+                              <p className="tn-ready-smm-row__desc">{point2Text}</p>
+                            </div>
+                          </div>
+                        )}
+
+                        <div className="tn-ready-smm-row-divider" aria-hidden="true" />
+
+                        {point3Text && (
+                          <div className="tn-ready-smm-row">
+                            <div className="tn-ready-smm-row__icon" aria-hidden="true">
+                              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                <circle cx="12" cy="12" r="10" />
+                                <circle cx="12" cy="12" r="6" />
+                                <circle cx="12" cy="12" r="2" />
+                              </svg>
+                            </div>
+                            <div className="tn-ready-smm-row__content">
+                              <h3 className="tn-ready-smm-row__title">Get a Clear Strategy</h3>
+                              <p className="tn-ready-smm-row__desc">{point3Text}</p>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* BOTTOM BANNER */}
+                  {bannerText && (
+                    <div className="tn-ready-smm-banner">
+                      <div className="tn-ready-smm-banner__left">
+                        <span className="tn-ready-smm-banner__icon" aria-hidden="true">
+                          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                          </svg>
+                        </span>
+                        <div className="tn-ready-smm-banner__divider" aria-hidden="true" />
+                        <p className="tn-ready-smm-banner__text">
+                          If your business has an Instagram or Facebook page that isn&apos;t getting the attention you expected,{" "}
+                          <strong>you don&apos;t necessarily need to start from scratch.</strong>
+                        </p>
+                      </div>
+
+                      <Link href="/contact" className="tn-ready-smm-cta-btn">
+                        <span>Let&apos;s Grow Together</span>
+                        <span className="tn-ready-smm-cta-btn__icon" aria-hidden="true">
+                          <FiChevronRight />
+                        </span>
+                      </Link>
+                    </div>
+                  )}
+                </div>
+              </FadeIn>
+            </section>
+          );
+        }
+
         const isCtaSection = /ready to build|ready to grow|book a free|build a brand for|build a brand your/i.test(section.title) || (/ready to/i.test(section.title) && !/build a brand people/i.test(section.title));
 
         if (isCtaSection) {
@@ -402,6 +667,174 @@ export function TirunelveliServicePage({
           );
         }
 
+        const isSmmWhatSection = isSmmPage && /what can social media management/i.test(section.title);
+
+        if (isSmmWhatSection) {
+          const point1 = section.paragraphs[0];
+          const point2 = section.paragraphs[1];
+          const point3 = section.paragraphs[2];
+          const card1Text = section.paragraphs[3];
+          const card2Text = section.paragraphs[4];
+
+          return (
+            <section className="tn-service-what-smm-section" key={section.title}>
+              <FadeIn direction="up">
+                <div className="tn-what-smm-container">
+                  <div className="tn-what-smm-top">
+                    <div className="tn-what-smm-left">
+                      <div className="tn-what-smm-badge-row">
+                        <span className="tn-what-smm-badge">
+                          <span className="text-yellow">Brand</span> Mindz Global
+                        </span>
+                        <span className="tn-what-smm-badge-line" aria-hidden="true" />
+                      </div>
+
+                      <h2 className="tn-what-smm-title">
+                        What Can Social<br />
+                        Media Management<br />
+                        Do for <span className="text-yellow">Your Business?</span>
+                      </h2>
+
+                      <p className="tn-what-smm-subtitle">
+                        Turn your social media presence into a powerful growth engine with strategic content and engagement.
+                      </p>
+
+                      <span className="tn-what-smm-underline" aria-hidden="true" />
+                    </div>
+
+                    <div className="tn-what-smm-divider" aria-hidden="true" />
+
+                    <div className="tn-what-smm-right">
+                      {point1 && (
+                        <div className="tn-what-smm-point">
+                          <div className="tn-what-smm-point__icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                              <line x1="18" y1="20" x2="18" y2="10" />
+                              <line x1="12" y1="20" x2="12" y2="4" />
+                              <line x1="6" y1="20" x2="6" y2="14" />
+                              <polyline points="4 8 10 2 16 6 22 2" />
+                              <polyline points="18 2 22 2 22 6" />
+                            </svg>
+                          </div>
+                          <p className="tn-what-smm-point__text">{point1}</p>
+                        </div>
+                      )}
+
+                      {point2 && (
+                        <div className="tn-what-smm-point">
+                          <div className="tn-what-smm-point__icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                              <rect x="2" y="3" width="20" height="14" rx="2" />
+                              <polygon points="10 7 15 10 10 13" fill="currentColor" stroke="none" />
+                              <line x1="8" y1="21" x2="16" y2="21" />
+                              <line x1="12" y1="17" x2="12" y2="21" />
+                            </svg>
+                          </div>
+                          <p className="tn-what-smm-point__text">{point2}</p>
+                        </div>
+                      )}
+
+                      {point3 && (
+                        <div className="tn-what-smm-point">
+                          <div className="tn-what-smm-point__icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                              <circle cx="9" cy="7" r="4" />
+                              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                            </svg>
+                          </div>
+                          <p className="tn-what-smm-point__text">{point3}</p>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="tn-what-smm-bottom">
+                    {card1Text && (
+                      <article className="tn-what-smm-card">
+                        <span className="tn-what-smm-card__accent" aria-hidden="true" />
+                        <p className="tn-what-smm-card__text">{card1Text}</p>
+                      </article>
+                    )}
+
+                    {card2Text && (
+                      <article className="tn-what-smm-card">
+                        <span className="tn-what-smm-card__accent" aria-hidden="true" />
+                        <p className="tn-what-smm-card__text">{card2Text}</p>
+                      </article>
+                    )}
+                  </div>
+                </div>
+              </FadeIn>
+            </section>
+          );
+        }
+
+        const isSmmVsSection = isSmmPage && /social media management vs/i.test(section.title);
+
+        if (isSmmVsSection) {
+          const subtitle = section.paragraphs[0];
+          const card1Heading = section.paragraphs[1];
+          const card1Quote = section.paragraphs[2];
+          const card2Heading = section.paragraphs[3];
+          const card2Quote = section.paragraphs[4];
+          const bottomParagraphs = section.paragraphs.slice(5);
+
+          return (
+            <section className="tn-service-vs-smm-section" key={section.title}>
+              <FadeIn direction="up">
+                <div className="tn-vs-smm-container">
+                  <div className="tn-vs-smm-header">
+                    <span className="tn-vs-smm-accent-bar" aria-hidden="true" />
+                    <div className="tn-vs-smm-badge-row">
+                      <span className="tn-vs-smm-badge">Brand Mindz Global</span>
+                    </div>
+                    <h2 className="tn-vs-smm-title">{section.title}</h2>
+                    {subtitle && <p className="tn-vs-smm-subtitle">{subtitle}</p>}
+                  </div>
+
+                  <div className="tn-vs-smm-cards-grid">
+                    <div className="tn-vs-smm-card">
+                      <div className="tn-vs-smm-card__icon" aria-hidden="true">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#111111" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                          <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                        </svg>
+                      </div>
+                      <div className="tn-vs-smm-card__content">
+                        <h3 className="tn-vs-smm-card__title">{card1Heading}</h3>
+                        <p className="tn-vs-smm-card__quote">{card1Quote}</p>
+                      </div>
+                    </div>
+
+                    <div className="tn-vs-smm-card">
+                      <div className="tn-vs-smm-card__icon" aria-hidden="true">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#111111" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                          <circle cx="12" cy="12" r="10" />
+                          <path d="m4.93 19.07 4.24-4.24" />
+                          <circle cx="12" cy="12" r="6" />
+                          <circle cx="12" cy="12" r="2" />
+                        </svg>
+                      </div>
+                      <div className="tn-vs-smm-card__content">
+                        <h3 className="tn-vs-smm-card__title">{card2Heading}</h3>
+                        <p className="tn-vs-smm-card__quote">{card2Quote}</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="tn-vs-smm-bottom">
+                    {bottomParagraphs.map((para) => (
+                      <p className="tn-vs-smm-paragraph" key={para}>{para}</p>
+                    ))}
+                  </div>
+                </div>
+              </FadeIn>
+            </section>
+          );
+        }
+
         const isTwoZoneSection = /what can (performance marketing|social media management) do for your business/i.test(section.title);
 
         if (isTwoZoneSection) {
@@ -444,8 +877,14 @@ export function TirunelveliServicePage({
         }
 
         const isFeaturedEditorial = isFirstEditorial && Boolean(featuredImage);
+        const isSeoFirstEditorial = isSeoPage && isFirstEditorial;
+        const isBrandingFirstEditorial = isBrandingPage && isFirstEditorial;
+        const isPerformanceFirstEditorial = isPerformancePage && isFirstEditorial;
+        const isSmmFirstEditorial = isSmmPage && isFirstEditorial;
+        const isSeoRankingsSection = isSeoPage && /better google rankings/i.test(section.title);
         const isChatgptFirstEditorial = isChatgptPage && isFirstEditorial;
         const isAiRightSection = /is ai advertising right/i.test(section.title);
+        const isWebDevGoodWebsiteSection = isWebDevelopmentPage && /why your business needs a good website/i.test(section.title);
 
         if (isAiRightSection) {
           return (
@@ -467,11 +906,329 @@ export function TirunelveliServicePage({
           );
         }
 
-        return <section className={`bm-tvl-section tn-service-editorial${isRankingsSection ? " tn-service-editorial--rankings" : ""}${isFeaturedEditorial ? " tn-service-editorial--with-image" : ""}${isChatgptFirstEditorial ? " tn-service-editorial--chatgpt" : ""}`} key={section.title}>
+        if (isWebDevGoodWebsiteSection) {
+          const [p0, p1, p2, p3, p4] = section.paragraphs;
+          const benefitItems = [
+            {
+              key: "reach",
+              heading: "Reach More Customers",
+              desc: p0,
+              icon: (
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              ),
+            },
+            {
+              key: "showcase",
+              heading: "Showcase Your Business",
+              desc: p1,
+              icon: (
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="2" y1="12" x2="22" y2="12" />
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </svg>
+              ),
+            },
+            {
+              key: "accessible",
+              heading: "Stay Accessible",
+              desc: p2,
+              icon: (
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="5" y="2" width="14" height="20" rx="2" />
+                  <line x1="12" y1="18" x2="12.01" y2="18" strokeWidth="2.5" />
+                </svg>
+              ),
+            },
+            {
+              key: "credibility",
+              heading: "Build Credibility",
+              desc: p3,
+              icon: (
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="m11 17 2 2a1 1 0 0 0 1.4 0l4.3-4.3a1 1 0 0 0 0-1.4l-2-2a1 1 0 0 0-1.4 0l-1.3 1.3" />
+                  <path d="m13 7-2-2a1 1 0 0 0-1.4 0L5.3 9.3a1 1 0 0 0 0 1.4l2 2a1 1 0 0 0 1.4 0l1.3-1.3" />
+                  <path d="m2 14 6 6" />
+                  <path d="m22 10-6-6" />
+                </svg>
+              ),
+            },
+            {
+              key: "touch",
+              heading: "Get In Touch",
+              desc: p4,
+              icon: (
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                  <polyline points="17 6 23 6 23 12" />
+                </svg>
+              ),
+            },
+          ];
+          const bottomBenefits = [
+            {
+              key: "grow",
+              label: "Grow Your\nBusiness",
+              icon: (
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                  <polyline points="17 6 23 6 23 12" />
+                </svg>
+              ),
+            },
+            {
+              key: "trust",
+              label: "Build Trust",
+              icon: (
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <polyline points="9 12 11 14 15 10" />
+                </svg>
+              ),
+            },
+            {
+              key: "attract",
+              label: "Attract More\nCustomers",
+              icon: (
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              ),
+            },
+            {
+              key: "goals",
+              label: "Achieve Your Goals",
+              icon: (
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <circle cx="12" cy="12" r="6" />
+                  <circle cx="12" cy="12" r="2" />
+                </svg>
+              ),
+            },
+          ];
+          return (
+            <section className="tn-webdev-why-section" key={section.title}>
+              <FadeIn direction="up">
+                <div className="tn-webdev-why-container">
+                  {/* TOP TWO-COLUMN LAYOUT */}
+                  <div className="tn-webdev-why-top">
+                    {/* LEFT COLUMN */}
+                    <div className="tn-webdev-why-left">
+                      <div className="tn-webdev-why-brand-label">
+                        <span className="tn-webdev-why-brand-dot" aria-hidden="true" />
+                        <span>Brand Mindz Global</span>
+                      </div>
+                      <h2 className="tn-webdev-why-heading">
+                        Why Your Business<br />
+                        Needs a{" "}
+                        <span className="tn-webdev-why-heading--yellow">
+                          Good Website
+                          <svg className="tn-webdev-why-heading-underline" viewBox="0 0 200 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M4 10C50 14 150 14 196 6" stroke="var(--bm-yellow, #ffdb00)" strokeWidth="4.5" strokeLinecap="round" />
+                          </svg>
+                        </span>
+                      </h2>
+                      <span className="tn-webdev-why-accent-bar" aria-hidden="true" />
+                      <p className="tn-webdev-why-para">
+                        A professional website is more than just an online presence — it&apos;s a powerful tool to grow your business, reach more customers, and build credibility in today&apos;s digital world.
+                      </p>
+                      <div className="tn-webdev-why-image-wrap">
+                        <Image
+                          src={webdevWhyLaptopImage}
+                          alt="Why Your Business Needs a Good Website — Brand Mindz Global Web Development Tirunelveli"
+                          className="tn-webdev-why-image"
+                          sizes="(max-width: 900px) 100vw, 480px"
+                          priority={false}
+                        />
+                      </div>
+                    </div>
+
+                    {/* RIGHT COLUMN — 5 benefit items */}
+                    <div className="tn-webdev-why-right">
+                      {benefitItems.map((item) => (
+                        <div className="tn-webdev-why-item" key={item.key}>
+                          <div className="tn-webdev-why-item__icon" aria-hidden="true">
+                            {item.icon}
+                          </div>
+                          <div className="tn-webdev-why-item__content">
+                            <h3 className="tn-webdev-why-item__heading">{item.heading}</h3>
+                            {item.desc && <p className="tn-webdev-why-item__desc">{item.desc}</p>}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* BOTTOM ROW — 4 benefits + CTA */}
+                  <div className="tn-webdev-why-bottom">
+                    <div className="tn-webdev-why-bottom-benefits">
+                      {bottomBenefits.map((benefit, idx) => (
+                        <div className="tn-webdev-why-benefit-wrap" key={benefit.key}>
+                          {idx > 0 && <span className="tn-webdev-why-benefit-divider" aria-hidden="true" />}
+                          <div className="tn-webdev-why-benefit">
+                            <span className="tn-webdev-why-benefit__icon" aria-hidden="true">
+                              {benefit.icon}
+                            </span>
+                            <span className="tn-webdev-why-benefit__label">
+                              {benefit.label.split("\n").map((line, i) => (
+                                <span key={i}>{line}{i === 0 && benefit.label.includes("\n") ? <br /> : ""}</span>
+                              ))}
+                            </span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    <Link href="/contact" className="tn-webdev-why-cta">
+                      <span>Get Started Today</span>
+                      <span className="tn-webdev-why-cta__icon" aria-hidden="true">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                          <line x1="5" y1="12" x2="19" y2="12" />
+                          <polyline points="12 5 19 12 12 19" />
+                        </svg>
+                      </span>
+                    </Link>
+                  </div>
+                </div>
+              </FadeIn>
+            </section>
+          );
+        }
+
+        if (isSeoRankingsSection) {
+          return (
+            <section className="bm-tvl-section tn-service-editorial tn-service-editorial--seo-rankings" key={section.title}>
+              <FadeIn className="tn-service-editorial__heading" direction="up">
+                <div className="bm-tvl-section-header">
+                  <div className="tn-seo-rankings-badge">
+                    <span className="tn-seo-rankings-badge__bar" aria-hidden="true" />
+                    <span>Brand Mindz Global</span>
+                  </div>
+                  <h2 className="bm-tvl-title">{section.title}</h2>
+                  <div className="tn-seo-rankings-underline" aria-hidden="true" />
+                </div>
+
+                <div className="tn-seo-rankings-illustration" aria-hidden="true">
+                  <div className="tn-seo-rankings-rays">
+                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                      <line x1="14" y1="2" x2="14" y2="9" stroke="#ffcc00" strokeWidth="3" strokeLinecap="round" />
+                      <line x1="4" y1="8" x2="9" y2="13" stroke="#ffcc00" strokeWidth="3" strokeLinecap="round" />
+                      <line x1="24" y1="8" x2="19" y2="13" stroke="#ffcc00" strokeWidth="3" strokeLinecap="round" />
+                    </svg>
+                  </div>
+
+                  <div className="tn-seo-rankings-card">
+                    <div className="tn-seo-rankings-searchbar">
+                      <div className="tn-seo-rankings-searchbar__left">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4b5563" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                          <circle cx="11" cy="11" r="8" />
+                          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                        </svg>
+                        <span className="tn-seo-rankings-searchbar__query">Your business or service</span>
+                      </div>
+                      <div className="tn-seo-rankings-searchbar__btn">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#000000" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
+                          <circle cx="11" cy="11" r="8" />
+                          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                        </svg>
+                      </div>
+                    </div>
+
+                    <div className="tn-seo-rankings-row">
+                      <span className="tn-seo-rankings-pill tn-seo-rankings-pill--gold">#1</span>
+                      <div className="tn-seo-rankings-lines">
+                        <div className="tn-seo-rankings-bar tn-seo-rankings-bar--dark" />
+                        <div className="tn-seo-rankings-bar tn-seo-rankings-bar--light" />
+                      </div>
+                    </div>
+
+                    <div className="tn-seo-rankings-row">
+                      <span className="tn-seo-rankings-pill tn-seo-rankings-pill--grey">#2</span>
+                      <div className="tn-seo-rankings-lines">
+                        <div className="tn-seo-rankings-bar tn-seo-rankings-bar--grey" />
+                        <div className="tn-seo-rankings-bar tn-seo-rankings-bar--light" />
+                      </div>
+                    </div>
+
+                    <div className="tn-seo-rankings-row">
+                      <span className="tn-seo-rankings-pill tn-seo-rankings-pill--grey">#3</span>
+                      <div className="tn-seo-rankings-lines">
+                        <div className="tn-seo-rankings-bar tn-seo-rankings-bar--grey" />
+                        <div className="tn-seo-rankings-bar tn-seo-rankings-bar--light-short" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </FadeIn>
+
+              <div className="tn-service-editorial__body">
+                <div className="tn-seo-rankings-item">
+                  <p className="bm-tvl-desc">{section.paragraphs[0] || "Think about the last time you searched Google for a product or service."}</p>
+                </div>
+
+                <div className="tn-seo-rankings-item">
+                  <p className="bm-tvl-desc">{section.paragraphs[1] || "Did you normally check the second or third page?"}</p>
+                  <p className="bm-tvl-desc">{section.paragraphs[2] || "Probably not."}</p>
+                </div>
+
+                <div className="tn-seo-rankings-item">
+                  <p className="bm-tvl-desc">
+                    <strong>Most people start with the businesses they see on the first page.</strong>{" "}
+                    {section.paragraphs[3] ? section.paragraphs[3].replace(/^Most people start with the businesses they see on the first page\.\s*/i, "") : "Being visible there can make a big difference to the number of people visiting your website, calling your business, or sending an enquiry."}
+                  </p>
+                </div>
+
+                <div className="tn-seo-rankings-item">
+                  <p className="bm-tvl-desc">
+                    <strong>{section.paragraphs[4] || "SEO helps you build that visibility over time."}</strong>
+                  </p>
+                </div>
+
+                <div className="tn-seo-rankings-item">
+                  <p className="bm-tvl-desc">
+                    <strong>Unlike paid advertising</strong>,{" "}
+                    {section.paragraphs[5] ? section.paragraphs[5].replace(/^Unlike paid advertising,?\s*/i, "") : "where traffic generally stops when you stop spending, a well-optimised website can continue attracting organic traffic as your rankings grow."}
+                  </p>
+                </div>
+
+                <div className="tn-seo-rankings-conclusion">
+                  <div className="tn-seo-rankings-conclusion__icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000000" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                      <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                      <polyline points="17 6 23 6 23 12" />
+                    </svg>
+                  </div>
+                  <div className="tn-seo-rankings-conclusion__divider" aria-hidden="true" />
+                  <p className="tn-seo-rankings-conclusion__text">
+                    {section.paragraphs[6] || "That's why we see SEO as a long-term investment for your business."}
+                  </p>
+                </div>
+              </div>
+            </section>
+          );
+        }
+
+        return <section className={`bm-tvl-section tn-service-editorial${isRankingsSection ? " tn-service-editorial--rankings" : ""}${isFeaturedEditorial ? " tn-service-editorial--with-image" : ""}${isSeoFirstEditorial ? " tn-service-editorial--seo" : ""}${isBrandingFirstEditorial ? " tn-service-editorial--branding-why" : ""}${isPerformanceFirstEditorial ? " tn-service-editorial--performance-why" : ""}${isSmmFirstEditorial ? " tn-service-editorial--smm-why" : ""}${isChatgptFirstEditorial ? " tn-service-editorial--chatgpt" : ""}${isSmmPage ? " tn-service-editorial--smm" : ""}`} key={section.title}>
           <FadeIn className="tn-service-editorial__heading" direction="up">
             <div className="bm-tvl-section-header">
+              {(isSeoFirstEditorial || isBrandingFirstEditorial || isPerformanceFirstEditorial || isSmmFirstEditorial) && <div className="tn-service-editorial__top-accent" aria-hidden="true" />}
               <span className="bm-tvl-badge">Brand Mindz Global</span>
               <h2 className="bm-tvl-title">{section.title}</h2>
+              {(isSeoFirstEditorial || isBrandingFirstEditorial || isPerformanceFirstEditorial || isSmmFirstEditorial) && (
+                <div className="tn-service-editorial__heading-underline" aria-hidden="true">
+                  <svg viewBox="0 0 170 14" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+                    <path d="M3 4C45 13 125 13 167 4" stroke="#ffcc00" strokeWidth="4" strokeLinecap="round" />
+                  </svg>
+                </div>
+              )}
             </div>
             {isChatgptFirstEditorial && section.paragraphs.length > 0 && (
               <div className="tn-service-editorial__heading-copy">
@@ -481,7 +1238,7 @@ export function TirunelveliServicePage({
               </div>
             )}
             {isFirstEditorial && featuredImage && (
-              <div className={`tn-service-editorial__media${isPerformancePage ? " tn-service-editorial__media--performance" : ""}${isSmmPage ? " tn-service-editorial__media--smm" : ""}${isChatgptPage ? " tn-service-editorial__media--chatgpt" : ""}`}>
+              <div className={`tn-service-editorial__media${isSeoPage ? " tn-service-editorial__media--seo" : ""}${isBrandingPage ? " tn-service-editorial__media--branding" : ""}${isPerformancePage ? " tn-service-editorial__media--performance-why" : ""}${isSmmPage ? " tn-service-editorial__media--smm-why" : ""}${isChatgptPage ? " tn-service-editorial__media--chatgpt" : ""}`}>
                 <Image
                   src={featuredImage}
                   alt={`${heroTitle} in Tirunelveli`}

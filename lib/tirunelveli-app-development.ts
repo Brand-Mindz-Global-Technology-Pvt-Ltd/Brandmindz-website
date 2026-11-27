@@ -39,6 +39,7 @@ export const tirunelveliAppDevelopmentData = {
     description:
       "Brand Mindz is a digital-focused company offering app development and other digital services for businesses in Tirunelveli and beyond. Our app development approach brings together UI/UX design, development, testing, integrations, and digital marketing. We understand that an app isn't just about writing code. It needs to be easy to use, reliable, and useful for the people who will actually use it. That's why we start by understanding the business problem before deciding how to build the app.",
     ctaText: "Ready to Build Your App?",
+    ctaSubtext: "Let's turn your ideas into powerful digital solutions.",
     ctaButton: "Contact Us Now",
   },
 

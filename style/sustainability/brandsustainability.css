@@ -235,6 +235,7 @@
 @media (max-width: 480px) {
   .bm-about-section-sustainability{margin-bottom: 10px;}
   .bm-sdg-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .bm-sdg-grid > .sdg-box.sdg-17 { grid-column: 1 / -1; justify-self: center; width: calc(50% - 5px); }
   .bm-sdg-alignment-tag-branding { font-size: 14px; padding: 8px 16px; }
-  .bm-sdg-content-main p { font-size: 15px; }
+  .bm-sdg-content-main p { font-size: 15px; text-align: justify; }
 }

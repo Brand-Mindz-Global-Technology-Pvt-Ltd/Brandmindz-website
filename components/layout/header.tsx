@@ -333,7 +333,10 @@ const Header = () => {
           </div>
           <div className="bm-mega-menu__links">
             {selectedCategory.links.map((link) => (
-              <Link key={link.label} href={link.path} className="bm-mega-menu__link" onClick={() => handleMegaNavigation(name, true)}>
+              <Link key={link.label} href={link.path} className="bm-mega-menu__link" onClick={() => {
+                handleMegaNavigation(name, true);
+                if (isMobile) closeMobileMenu();
+              }}>
                 <span>{link.label}</span>
                 <span aria-hidden="true">↗</span>
               </Link>
@@ -470,21 +473,41 @@ const Header = () => {
                     {item.hasDropdown && isMegaMenu(item.name) && !isMobile
                       ? renderMegaMenu(item.name)
                       : item.hasDropdown && (
-                        <div className={`dropdown-content ${activeDropdown === item.name ? 'show' : ''}`}>
-                          {item.dropdownItems.map((dropdownItem, idx) => (
-                            <div
-                              key={idx}
-                              className="dropdown-item"
-                              onClick={() => {
-                                handleMenuItemClick(dropdownItem.label);
-                                if (isMobile) closeMobileMenu();
-                              }}
-                            >
-                              <Link href={dropdownItem.path} style={{ display: 'block', width: '100%' }}>
-                                {dropdownItem.label}
-                              </Link>
-                            </div>
-                          ))}
+                        <div className={`dropdown-content ${isMegaMenu(item.name) ? 'dropdown-content--mega' : ''} ${activeDropdown === item.name ? 'show' : ''}`}>
+                          {isMegaMenu(item.name)
+                            ? (
+                              <>
+                                {isMobile && (
+                                  <div className="mobile-compact-dropdown">
+                                    {item.dropdownItems.map((dropdownItem) => (
+                                      <Link
+                                        key={dropdownItem.label}
+                                        href={dropdownItem.path}
+                                        className={`mobile-compact-dropdown__link ${pathname === dropdownItem.path ? 'active' : ''}`}
+                                        onClick={closeMobileMenu}
+                                      >
+                                        {dropdownItem.label}
+                                      </Link>
+                                    ))}
+                                  </div>
+                                )}
+                                {renderMegaMenu(item.name)}
+                              </>
+                            )
+                            : item.dropdownItems.map((dropdownItem, idx) => (
+                                <div
+                                  key={idx}
+                                  className="dropdown-item"
+                                  onClick={() => {
+                                    handleMenuItemClick(dropdownItem.label);
+                                    if (isMobile) closeMobileMenu();
+                                  }}
+                                >
+                                  <Link href={dropdownItem.path} style={{ display: 'block', width: '100%' }}>
+                                    {dropdownItem.label}
+                                  </Link>
+                                </div>
+                              ))}
                         </div>
                       )}
                   </li>

@@ -39,49 +39,112 @@
           text-wrap: pretty;
         }
 
+        /* ==========================================================================
+           Section 02 – Global Capability (Redesigned Editorial Dark Panel)
+           ========================================================================== */
+
         .gc-global-story {
+          position: relative;
           width: 100%;
-          max-width: 1320px;
-          margin: clamp(28px, 3.5vw, 44px) auto 0;
-          padding: clamp(34px, 4.5vw, 58px);
-          border: 1px solid #2f2f2f;
-          border-radius: 32px;
-          background:
-            radial-gradient(circle at 8% 10%, rgba(255, 212, 0, .18), transparent 28%),
-            linear-gradient(90deg, rgba(16, 16, 16, .94) 0%, rgba(16, 16, 16, .88) 52%, rgba(16, 16, 16, .93) 100%),
-            url("../../assets/branding/authority.webp") center 44% / cover no-repeat;
-          color: #fff;
+          max-width: 1280px;
+          margin: clamp(32px, 4vw, 52px) auto 0;
+          padding: clamp(36px, 4.5vw, 56px) clamp(30px, 4.5vw, 60px);
+          border-radius: 30px;
+          background-color: #111111;
+          border: 1px solid rgba(255, 255, 255, 0.08);
+          box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
           display: grid;
-          grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+          grid-template-columns: minmax(0, 1.05fr) 1px minmax(0, 1.25fr);
           align-items: center;
-          gap: clamp(38px, 5vw, 72px);
+          gap: clamp(28px, 3.5vw, 48px);
           text-align: left;
-          box-shadow: 0 24px 70px rgba(0, 0, 0, .13);
+          overflow: hidden;
+          z-index: 1;
         }
 
-        .gc-global-story::before {
-          display: none;
-        }
-
+        .gc-global-story::before,
         .gc-global-story::after {
           display: none;
         }
 
-        .gc-global-story-title,
-        .gc-global-story-copy {
-          position: static;
+        /* Yellow Curved Corner Accents (Shared across Section 02 & 03) */
+        .gc-corner-accent {
+          position: absolute;
+          z-index: 3;
+          pointer-events: none;
+        }
+
+        .gc-corner-tl {
+          top: 0;
+          left: 0;
+          width: clamp(90px, 11vw, 150px);
+          height: auto;
+        }
+
+        .gc-corner-br {
+          bottom: 0;
+          right: 0;
+          width: clamp(90px, 11vw, 150px);
+          height: auto;
+        }
+
+        .gc-corner-accent svg {
+          display: block;
+          width: 100%;
+          height: auto;
+        }
+
+        /* Subtle Speaker Background with Dark Overlay */
+        .gc-global-story-bg {
+          position: absolute;
+          inset: 0;
+          z-index: 0;
+          pointer-events: none;
+          overflow: hidden;
+        }
+
+        .gc-global-story-bg-img {
+          object-fit: cover;
+          object-position: 45% 20%;
+          opacity: 0.18;
+          filter: grayscale(100%) contrast(1.2);
+          mix-blend-mode: luminosity;
+        }
+
+        .gc-global-story-bg-overlay {
+          position: absolute;
+          inset: 0;
+          background: radial-gradient(circle at 45% 35%, rgba(17, 17, 17, 0.25) 0%, rgba(17, 17, 17, 0.94) 75%);
+        }
+
+        /* Left Column: Heading */
+        .gc-global-story-left {
+          position: relative;
+          z-index: 2;
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          text-align: left;
+        }
+
+        .gc-global-story-bar {
+          display: block;
+          width: 44px;
+          height: 3.5px;
+          background: #ffd400;
+          border-radius: 999px;
+          margin-bottom: 22px;
         }
 
         .gc-global-story-title {
           display: block;
-          max-width: 560px;
           margin: 0;
-          margin-inline: 0;
           padding: 0;
-          font-size: clamp(2rem, 3.5vw, 3.55rem);
+          font-size: clamp(2rem, 3.2vw, 3.35rem);
           font-weight: 800;
-          line-height: 1.04;
-          letter-spacing: -.035em;
+          line-height: 1.15;
+          letter-spacing: -0.035em;
+          color: #ffffff;
           text-align: left;
           text-wrap: balance;
         }
@@ -90,39 +153,76 @@
           display: block;
         }
 
-        .gc-global-story-title span:last-child {
-          margin-top: 18px;
-          color: #ffd400;
+        .gc-global-story-highlight {
+          color: #ffd400 !important;
+          margin-top: 6px;
         }
 
+        /* Thin Vertical Divider */
+        .gc-global-story-divider {
+          position: relative;
+          z-index: 2;
+          width: 1px;
+          height: 80%;
+          min-height: 160px;
+          background: rgba(255, 255, 255, 0.12);
+          align-self: center;
+        }
+
+        /* Right Column: Copy & Callout */
         .gc-global-story-copy {
-          display: block;
-          max-width: 660px;
-          margin: 0;
-          padding: 0;
+          position: relative;
+          z-index: 2;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          text-align: left;
         }
 
-        .gc-global-story-copy p {
-          margin: 0;
-          color: #c7c7ca;
-          font-size: clamp(1rem, 1.25vw, 1.2rem);
-          line-height: 1.65;
+        .gc-global-story-desc {
+          margin: 0 0 22px 0 !important;
+          color: rgba(255, 255, 255, 0.84) !important;
+          font-size: clamp(17px, 1.38vw, 20px) !important;
+          line-height: 1.72 !important;
           text-align: left;
           text-wrap: pretty;
         }
 
-        .gc-global-story-closing {
-          max-width: none;
-          margin-top: clamp(22px, 3vw, 30px) !important;
-          padding: clamp(20px, 2.5vw, 28px);
-          border: 1px solid #3a3a3a;
-          border-left: 5px solid #ffd400;
+        /* Redesigned Outlined Callout */
+        .gc-global-story-callout {
+          display: flex;
+          align-items: center;
+          gap: 18px;
+          padding: 16px 22px;
           border-radius: 16px;
-          background: #222;
-          color: #fff !important;
-          font-size: clamp(1.25rem, 1.75vw, 1.7rem) !important;
-          font-weight: 800;
-          line-height: 1.35 !important;
+          border: 1.5px solid #ffd400;
+          background: rgba(255, 255, 255, 0.03);
+          box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+          box-sizing: border-box;
+        }
+
+        .gc-global-story-callout-icon {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: #ffd400;
+          flex-shrink: 0;
+        }
+
+        .gc-global-story-callout-text {
+          display: flex;
+          flex-direction: column;
+          gap: 2px;
+          text-align: left;
+        }
+
+        .gc-global-story-callout-text p {
+          margin: 0 !important;
+          color: #ffffff !important;
+          font-size: clamp(15px, 1.22vw, 18px) !important;
+          font-weight: 600;
+          line-height: 1.5 !important;
+          text-align: left;
         }
 
         .gc-section-intro {
@@ -146,12 +246,16 @@
           text-wrap: pretty;
         }
 
+        /* ==========================================================================
+           Section 03 – Capability Travel Section & Premium Team Image Card
+           ========================================================================== */
+
         .gc-travel-section {
           position: relative;
           overflow: hidden;
-          padding-block: clamp(48px, 6vw, 76px);
-          padding-bottom: clamp(22px, 2.5vw, 32px);
-          background: #f5f5f3;
+          padding-block: clamp(32px, 4vw, 56px);
+          padding-top: clamp(20px, 2.5vw, 36px);
+          background: #ffffff;
         }
 
         .gc-travel-pattern {
@@ -171,82 +275,176 @@
           z-index: 1;
           display: grid;
           width: 90%;
-          max-width: 1180px;
-          grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
-          gap: clamp(30px, 5vw, 64px);
+          max-width: 1280px;
+          grid-template-columns: 1fr;
+          gap: clamp(30px, 4vw, 52px);
           align-items: center;
           margin: 0 auto;
           text-align: left;
         }
 
-        .gc-travel-image {
-          position: relative;
-          min-height: clamp(320px, 40vw, 520px);
-          overflow: hidden;
+        /* Premium Rounded Team Image Container */
+        .gc-travel-image-card {
           grid-column: 1 / -1;
+          position: relative;
+          width: 100%;
+          height: clamp(240px, 28vw, 340px);
           border-radius: 30px;
+          overflow: hidden;
+          background-color: #ffffff;
+          border: 1px solid rgba(0, 0, 0, 0.08);
+          box-shadow: 0 20px 50px rgba(0, 0, 0, 0.07);
         }
 
-        .gc-travel-image::after {
+        .gc-travel-image-media {
           position: absolute;
           inset: 0;
-          background: linear-gradient(to top, rgba(0, 0, 0, .28), transparent 45%);
-          content: "";
+          z-index: 1;
         }
 
-        .gc-travel-heading {
+        .gc-travel-image-img {
+          object-fit: cover;
+          object-position: 18% center;
+        }
+
+        /* Right Side Clean Fade to White */
+        .gc-travel-image-fade {
+          position: absolute;
+          inset: 0;
+          z-index: 2;
+          pointer-events: none;
+          background: linear-gradient(to right, transparent 38%, rgba(255, 255, 255, 0.42) 56%, rgba(255, 255, 255, 0.88) 75%, #ffffff 90%);
+        }
+
+        /* Right Side Yellow Horizontal Accent Bar */
+        .gc-travel-image-bar {
+          position: absolute;
+          right: clamp(28px, 4.5vw, 56px);
+          top: 50%;
+          transform: translateY(-50%);
+          z-index: 3;
+          width: 48px;
+          height: 3.5px;
+          background: #ffd400;
+          border-radius: 999px;
+          pointer-events: none;
+        }
+
+        /* Section 04 – Capability That Travels Content Card */
+        .gc-travel-content-card {
+          grid-column: 1 / -1;
+          position: relative;
+          width: 100%;
+          display: grid;
+          grid-template-columns: minmax(0, 1.25fr) 1.5px minmax(0, 1.15fr) minmax(0, 0.95fr);
+          gap: clamp(24px, 3vw, 44px);
+          align-items: center;
+          padding: clamp(34px, 3.8vw, 48px) clamp(28px, 3.2vw, 44px);
+          background: #ffffff;
+          border-radius: 28px;
+          border: 1px solid rgba(0, 0, 0, 0.08);
+          box-shadow: 0 16px 45px rgba(0, 0, 0, 0.04);
+          overflow: hidden;
+          box-sizing: border-box;
+        }
+
+        /* Subtle Light-Grey World Map Background */
+        .gc-travel-map-bg {
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+          opacity: 0.6;
+          z-index: 0;
+        }
+
+        .gc-travel-map-img {
+          object-fit: cover;
+          object-position: center;
+        }
+
+        /* Left Column: Heading */
+        .gc-travel-heading-col {
+          position: relative;
+          z-index: 1;
+          display: flex;
+          flex-direction: column;
+          gap: 14px;
           text-align: left;
         }
 
         .gc-travel-eyebrow {
           display: inline-flex;
           align-items: center;
-          justify-content: flex-start;
-          gap: 14px;
+          gap: 12px;
           margin: 0;
-          color: #52525b;
-          font-size: .875rem;
+          color: #111111;
+          font-size: clamp(12px, 0.9vw, 14px);
           font-weight: 800;
-          letter-spacing: .22em;
-          line-height: 1.3;
+          letter-spacing: 0.16em;
+          line-height: 1.2;
           text-transform: uppercase;
         }
 
-        .gc-travel-eyebrow::before {
+        .gc-travel-eyebrow-bar {
+          display: inline-block;
           width: 34px;
           height: 3px;
+          background: #ffd400;
           border-radius: 999px;
-          background: #2a2a2a;
-          content: "";
+          flex-shrink: 0;
         }
 
         .gc-travel-title {
-          max-width: 720px;
-          margin: 24px 0 0;
-          font-size: clamp(2.45rem, 4.4vw, 4.65rem);
+          margin: 0;
+          font-size: clamp(50px, 2.3vw, 36px);
           font-weight: 800;
-          line-height: 1.07;
-          letter-spacing: -.05em;
+          line-height: 1.18;
+          letter-spacing: -0.03em;
           text-align: left;
-          text-wrap: balance;
+          display: flex;
+          flex-direction: column;
+          gap: 1px;
         }
 
         .gc-travel-title span {
           display: block;
-          margin-top: 8px;
-          color: #8b8b8f;
+          color: #111111;
+        }
+
+        .gc-travel-title span.gc-travel-highlight {
+          color: #111;
+        }
+
+        /* Center: Thin Vertical Yellow Divider */
+        .gc-travel-divider {
+          position: relative;
+          z-index: 1;
+          width: 1.5px;
+          height: 80%;
+          min-height: 130px;
+          background: #ffd400;
+          align-self: center;
+          border-radius: 999px;
+        }
+
+        /* Middle Column: Copy */
+        .gc-travel-copy-col {
+          position: relative;
+          z-index: 1;
+          text-align: left;
         }
 
         .gc-travel-copy {
-          max-width: 620px;
+          max-width: none;
           margin: 0;
           padding: 0;
           border: 0;
           border-radius: 0;
           background: transparent;
-          color: #3f3f46;
-          font-size: clamp(1.05rem, 1.3vw, 1.25rem);
-          line-height: 1.75;
+          color: #374151;
+          font-size: clamp(15px, 1.15vw, 18px);
+          line-height: 1.72;
+          font-weight: 450;
           text-align: left;
           text-wrap: pretty;
           box-shadow: none;
@@ -255,6 +453,31 @@
 
         .gc-travel-copy::before {
           display: none;
+        }
+
+        /* Right Column: Globe Card */
+        .gc-travel-globe-col {
+          position: relative;
+          z-index: 1;
+          display: flex;
+          align-items: center;
+          justify-content: flex-end;
+        }
+
+        .gc-travel-globe-card {
+          position: relative;
+          width: 100%;
+          max-width: 310px;
+          aspect-ratio: 244 / 157;
+          border-radius: 18px;
+          overflow: hidden;
+          box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+          background-color: #0c1422;
+        }
+
+        .gc-travel-globe-img {
+          object-fit: cover;
+          object-position: center;
         }
 
         .gc-point-grid {
@@ -269,62 +492,139 @@
           margin: 0 auto;
         }
 
+        /* Section 06 – split-layout capability card */
         .gc-capability-card {
+          position: relative;
           display: flex;
-          min-width: 0;
-          min-height: 310px;
+          flex-direction: row;
+          align-items: stretch;
+          height: clamp(155px, 15vw, 168px);
+          min-height: 155px;
+          overflow: hidden;
+          border: 1px solid rgba(0, 0, 0, 0.08);
+          border-radius: 18px;
+          background: #ffffff;
+          box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+          transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .gc-capability-card:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Left content column - text never clipped or faded */
+        .gc-capability-content {
+          flex: 0 0 58%;
+          max-width: 58%;
+          display: flex;
           flex-direction: column;
           align-items: flex-start;
-          justify-content: flex-start;
-          padding: clamp(28px, 3vw, 42px);
-          border: 1px solid #999;
-          border-radius: 18px;
-          background: #fff;
-          color: #111;
-          text-align: left;
-          box-shadow: 0 10px 24px rgba(0, 0, 0, .05);
-          transition: transform .25s ease, background-color .25s ease, color .25s ease, border-color .25s ease, box-shadow .25s ease;
+          justify-content: center;
+          padding: 16px 12px 16px 22px;
+          min-width: 0;
+          position: relative;
+          z-index: 2;
+          overflow: hidden;
         }
 
         .gc-capability-icon {
           flex: none;
-          color: #d3ad00;
-        }
-
-        .gc-capability-card:hover {
-          transform: translateY(-6px);
-          border-color: #5b5b5b;
-          background: #595959;
-          color: #fff;
-          box-shadow: 0 18px 42px rgba(0, 0, 0, .16);
-        }
-
-        .gc-capability-card:hover .gc-capability-icon {
           color: #ffdb00;
+          margin-bottom: 2px;
         }
 
-        .gc-capability-title {
+        .global-capability-page .gc-capability-title {
           width: 100%;
-          margin: 24px 0 0;
-          font-size: clamp(1.45rem, 1.8vw, 1.85rem);
+          margin: 6px 0 0;
+          font-size: clamp(20px, 1.15vw, 17.5px);
+          font-weight: 800;
           line-height: 1.25;
           text-align: left;
           text-wrap: balance;
+          color: #111111;
         }
 
-        .gc-capability-text {
+        .global-capability-page .gc-capability-text {
           width: 100%;
-          margin: 20px 0 0;
-          font-size: clamp(1rem, 1.1vw, 1.12rem);
-          line-height: 1.65;
+          margin: 6px 0 0;
+          font-size: clamp(15px, 0.82vw, 12.8px);
+          line-height: 1.48;
           text-align: left;
           text-wrap: pretty;
           color: #52525b;
-          transition: color .25s ease;
         }
 
-        .gc-capability-card:hover .gc-capability-text {
-          color: #f4f4f5;
+        /* Right image column - full panel visual asset */
+        .gc-capability-img-col {
+          position: absolute;
+          top: 0;
+          bottom: 0;
+          right: 0;
+          width: 100%;
+          height: 100%;
+          border-radius: 18px;
+          overflow: hidden;
+          background: #ffffff;
+          z-index: 1;
+          pointer-events: none;
+        }
+
+        .gc-capability-img-fade {
+          display: none;
+        }
+
+        .gc-capability-img {
+          object-fit: cover;
+          object-position: right center;
+          filter: grayscale(1) contrast(1.05);
+          transition: filter 0.3s ease;
+        }
+
+        .gc-capability-card:hover .gc-capability-img {
+          filter: grayscale(0.6) contrast(1.05);
+        }
+
+        /* Yellow highlight in section 06 heading */
+        .gc-perf-title-highlight {
+          color: #100e00;
+        }
+
+        /* Section 06 centered eyebrow with flanking lines */
+        .gc-perf-intro {
+          text-align: center;
+        }
+
+        .gc-perf-eyebrow {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 14px;
+          margin: 0 0 18px;
+          font-size: clamp(11px, 0.78vw, 13px);
+          font-weight: 800;
+          letter-spacing: 0.22em;
+          text-transform: uppercase;
+          color: #111;
+        }
+
+        .gc-perf-eyebrow-line {
+          display: inline-block;
+          width: 36px;
+          height: 2px;
+          background: #ffdb00;
+          border-radius: 999px;
+          flex-shrink: 0;
+        }
+
+        .gc-perf-title {
+          margin: 0 0 clamp(28px, 3vw, 44px);
+          font-size: clamp(1.2rem, 4vw, 2.75rem);
+          font-weight: 900;
+          line-height: 1.1;
+          letter-spacing: -0.045em;
+          color: #111;
+          text-align: center;
         }
 
         .gc-standards-section {
@@ -453,7 +753,7 @@
           height: 100%;
         }
 
-        .gc-standards-expanded-map-motion > img {
+        .gc-standards-expanded-map-motion>img {
           width: 100%;
           height: 100%;
           min-height: 680px;
@@ -574,162 +874,569 @@
           padding-bottom: clamp(26px, 3vw, 38px);
         }
 
+        /* Section 07 – Reliability as a Core Principle */
         .gc-reliability-section {
           padding-top: clamp(28px, 3vw, 40px);
-          padding-bottom: clamp(28px, 3vw, 40px);
+          padding-bottom: clamp(48px, 5vw, 72px);
         }
 
-        .gc-reliability-section .gc-point-item {
-          justify-content: flex-start;
-          padding-inline: clamp(28px, 4vw, 58px);
-          text-align: left;
+        /* Reliability panel – centered white card with map bg */
+        .gc-reliability-panel {
+          position: relative;
+          overflow: hidden;
+          text-align: center;
+          padding: clamp(48px, 5vw, 72px) clamp(24px, 5vw, 60px);
+          background: #ffffff;
+          border-radius: 24px;
+          box-shadow: 0 4px 24px rgba(0, 0, 0, 0.05);
         }
 
-        .gc-reliability-section .gc-point-label {
-          width: 100%;
-          text-align: left;
+        .gc-reliability-map-bg {
+          position: absolute;
+          inset: 0;
+          z-index: 0;
+          pointer-events: none;
+        }
+
+        .gc-reliability-map-img {
+          object-fit: cover;
+          object-position: center;
+          opacity: 0.07;
+        }
+
+        /* Eyebrow with flanking lines */
+        .gc-reliability-eyebrow {
+          position: relative;
+          z-index: 1;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 14px;
+          margin: 0 0 20px;
+          font-size: clamp(20px, 0.78vw, 13px);
+          font-weight: 800;
+          letter-spacing: 0.22em;
+          text-transform: uppercase;
+          color: #111;
+        }
+
+        .gc-reliability-eyebrow-line {
+          display: inline-block;
+          width: 36px;
+          height: 2px;
+          background: #ffd400;
+          border-radius: 999px;
+          flex-shrink: 0;
+        }
+
+        /* Two-line heading */
+        .gc-reliability-title {
+          position: relative;
+          z-index: 1;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 2px;
+          margin: 0 0 20px;
+          font-size: clamp(1.9rem, 3.5vw, 3.2rem);
+          font-weight: 900;
+          line-height: 1.1;
+          letter-spacing: -0.04em;
+          text-align: center;
+          color: #111;
+        }
+
+        .gc-reliability-highlight {
+          color: #111;
+        }
+
+        /* Description */
+        .gc-reliability-desc {
+          position: relative;
+          z-index: 1;
+          max-width: 680px;
+          margin: 0 auto 36px;
+          font-size: clamp(20px, 1.2vw, 1.2rem);
+          line-height: 1.65;
+          text-align: center;
+          color: #52525b;
+        }
+
+        /* Pills row */
+        .gc-reliability-pills {
+          position: relative;
+          z-index: 1;
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: center;
+          gap: 14px;
+        }
+
+        .gc-reliability-pill {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding: 12px 22px;
+          background: #fff;
+          border: 1px solid rgba(0, 0, 0, 0.1);
+          border-radius: 999px;
+          font-size: clamp(18px, 1vw, 1.05rem);
+          font-weight: 700;
+          color: #111;
+          box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+          white-space: nowrap;
+        }
+
+        .gc-reliability-pill-icon {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+          width: 32px;
+          height: 32px;
+          background: #ffd400;
+          border-radius: 50%;
+          color: #111;
         }
 
         .gc-scale-panel {
           width: 100%;
-          max-width: 1320px;
+          max-width: 1280px;
           margin: 0 auto;
-          text-align: center;
-        }
-
-        .gc-scale-grid {
-          width: 100%;
-          margin-top: 56px;
-        }
-
-        .gc-scale-card {
-          position: relative;
-          min-width: 0;
-          min-height: 285px;
-          overflow: hidden;
-          padding: clamp(28px, 3vw, 40px);
-          border: 1px solid rgba(255, 255, 255, .45);
-          border-radius: 18px;
-          background: #2a2a2a;
-          color: #fff;
           text-align: left;
-          box-shadow: 0 8px 20px rgba(0, 0, 0, .04);
-          transition: transform .3s cubic-bezier(.2, .8, .2, 1),
-            background-color .3s ease,
-            border-color .3s ease,
-            box-shadow .3s ease,
-            color .3s ease;
+        }
+
+        /* Section 05 – Prepared for Scale Header */
+        .gc-scale-header-panel {
+          display: grid;
+          grid-template-columns: minmax(0, 1.25fr) 1.5px minmax(0, 1.15fr);
+          gap: clamp(24px, 3.5vw, 48px);
+          align-items: center;
+          text-align: left;
+          margin-bottom: clamp(36px, 4vw, 56px);
+        }
+
+        .gc-scale-header-left {
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+          text-align: left;
+        }
+
+        .gc-scale-eyebrow {
+          display: inline-flex;
+          align-items: center;
+          gap: 12px;
+          margin: 0;
+          color: #111111;
+          font-size: clamp(15px, 0.9vw, 14px);
+          font-weight: 800;
+          letter-spacing: 0.16em;
+          line-height: 1.2;
+          text-transform: uppercase;
+        }
+
+        .gc-scale-eyebrow-bar {
+          display: inline-block;
+          width: 34px;
+          height: 3px;
+          background: #ffd400;
+          border-radius: 999px;
+          flex-shrink: 0;
+        }
+
+        .gc-scale-header-title {
+          margin: 0;
+          font-size: clamp(24px, 2.4vw, 40px);
+          font-weight: 800;
+          line-height: 1.18;
+          letter-spacing: -0.035em;
+          color: #111111;
+          display: flex;
+          flex-direction: column;
+          gap: 2px;
+          text-align: left;
+        }
+
+        .gc-scale-header-title span {
+          display: block;
+        }
+
+        .gc-scale-highlight {
+          color: #111;
+          display: inline !important;
+        }
+
+        .gc-scale-divider {
+          width: 1.5px;
+          height: 75%;
+          min-height: 70px;
+          background: #ffd400;
+          align-self: center;
+          border-radius: 999px;
+        }
+
+        .gc-scale-header-right {
+          display: flex;
+          align-items: center;
+          text-align: left;
+        }
+
+        .gc-scale-header-desc {
+          margin: 0;
+          color: #374151;
+          font-size: clamp(20px, 1.12vw, 17.5px);
+          line-height: 1.7;
+          font-weight: 450;
+          text-align: left;
+          text-wrap: pretty;
+        }
+
+        /* 3D Flip Card Grid */
+        .gc-scale-grid {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: clamp(20px, 2.2vw, 32px);
+          width: 100%;
+          margin-top: 0;
+        }
+
+        /* Flip Card Outer Container */
+        .gc-scale-flip-card {
+          position: relative;
+          width: 100%;
+          height: clamp(210px, 17vw, 240px);
+          perspective: 1200px;
+          border-radius: 24px;
+          cursor: pointer;
+          user-select: none;
+          background: transparent;
+          outline: none;
+        }
+
+        .gc-scale-flip-card:focus-visible {
+          outline: 2.5px solid #ffd400;
+          outline-offset: 4px;
+        }
+
+        /* Inner 3D Transformer */
+        .gc-scale-flip-inner {
+          position: relative;
+          width: 100%;
+          height: 100%;
+          transform-style: preserve-3d;
+          transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+          border-radius: 24px;
+        }
+
+        /* Desktop Hover Flip */
+        @media (hover: hover) {
+          .gc-scale-flip-card:hover .gc-scale-flip-inner {
+            transform: rotateY(180deg);
+          }
+        }
+
+        /* Mobile Tap / Active Flip */
+        .gc-scale-flip-card.is-flipped .gc-scale-flip-inner {
+          transform: rotateY(180deg);
+        }
+
+        /* Common Face Styles */
+        .gc-scale-face {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          -webkit-backface-visibility: hidden;
+          backface-visibility: hidden;
+          border-radius: 24px;
+          overflow: hidden;
+          box-sizing: border-box;
+        }
+
+        /* FRONT FACE */
+        .gc-scale-front {
+          background-color: #141414;
+          box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+          border: 1px solid rgba(255, 255, 255, 0.12);
         }
 
         .gc-scale-card-image {
           z-index: 0;
           object-fit: cover;
-          transition: transform .45s cubic-bezier(.2, .8, .2, 1);
+          object-position: center;
+          transition: transform 0.6s ease;
+        }
+
+        @media (hover: hover) {
+          .gc-scale-flip-card:hover .gc-scale-card-image {
+            transform: scale(1.05);
+          }
         }
 
         .gc-scale-card-overlay {
           position: absolute;
-          z-index: 1;
           inset: 0;
-          background: linear-gradient(180deg, rgba(0, 0, 0, .5), rgba(0, 0, 0, .78));
-          transition: background .3s ease;
+          z-index: 1;
+          background: linear-gradient(135deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.78) 100%);
+          pointer-events: none;
         }
 
-        .gc-scale-card::after {
-          position: absolute;
-          right: 0;
-          bottom: 0;
-          left: 0;
-          height: 6px;
-          background: #3f3f46;
-          content: "";
-          z-index: 3;
-          transform: scaleX(0);
-          transform-origin: left;
-          transition: transform .3s ease;
+        .gc-scale-front-content {
+          position: relative;
+          z-index: 2;
+          width: 100%;
+          height: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: flex-end;
+          padding: clamp(20px, 2.2vw, 28px);
+          box-sizing: border-box;
         }
 
         .gc-scale-card-title {
           position: relative;
           z-index: 2;
           margin: 0;
-          font-size: clamp(1.4rem, 1.75vw, 1.8rem);
+          color: #ffffff !important;
+          font-size: clamp(20px, 1.3vw, 21px) !important;
           font-weight: 800;
-          line-height: 1.3;
+          line-height: 1.25;
           text-align: left;
+          max-width: 200px;
+          text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
           text-wrap: balance;
         }
 
-        .gc-scale-card-text {
+        /* BACK FACE */
+        .gc-scale-back {
+          transform: rotateY(180deg);
+          background: #0f1115;
+          border: 1.5px solid rgba(255, 212, 0, 0.45);
+          box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        .gc-scale-back-content {
           position: relative;
           z-index: 2;
-          margin: 24px 0 0;
-          color: #f4f4f5;
-          font-size: clamp(1rem, 1.1vw, 1.12rem);
-          line-height: 1.7;
+          width: 100%;
+          height: 100%;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: flex-start;
+          padding: clamp(18px, 2vw, 24px) clamp(22px, 2.2vw, 28px);
+          box-sizing: border-box;
+          text-align: left;
+        }
+
+        .gc-scale-back-pill {
+          display: inline-block;
+          width: 28px;
+          height: 3px;
+          background: #ffd400;
+          border-radius: 999px;
+          margin-bottom: 8px;
+          flex-shrink: 0;
+        }
+
+        .gc-scale-back-title {
+          margin: 0 0 8px 0;
+          color: #ffd400 !important;
+          font-size: clamp(18px, 1.45vw, 21.5px) !important;
+          font-weight: 800;
+          line-height: 1.22;
+          letter-spacing: -0.02em;
+          text-align: left;
+        }
+
+        .gc-scale-back-desc {
+          margin: 0;
+          color: rgba(255, 255, 255, 0.94);
+          font-size: clamp(15.5px, 1.25vw, 18px);
+          line-height: 1.65;
+          font-weight: 450;
           text-align: left;
           text-wrap: pretty;
-          transition: color .3s ease;
         }
 
-        @media (hover: hover) {
-          .gc-scale-card:hover {
-            border-color: #71717a;
-            color: #fff;
-            box-shadow: 0 20px 42px rgba(24, 24, 27, .2);
-            transform: translateY(-8px);
-          }
-
-          .gc-scale-card:hover .gc-scale-card-image {
-            transform: scale(1.05);
-          }
-
-          .gc-scale-card:hover .gc-scale-card-text {
-            color: #f4f4f5;
-          }
-
-          .gc-scale-card:hover::after {
-            transform: scaleX(1);
-          }
+        /* Curved Yellow Corner Accents for Scale Cards */
+        .gc-scale-face .gc-corner-accent {
+          position: absolute;
+          z-index: 3;
+          pointer-events: none;
+          width: clamp(55px, 5.5vw, 75px);
+          height: auto;
         }
 
+        .gc-scale-face .gc-corner-br {
+          bottom: 0;
+          right: 0;
+        }
+
+        /* Beyond Borders Section – Premium Dark Editorial */
         .gc-readiness-section {
-          background: #2a2a2a;
-          color: #fff;
+          position: relative;
+          overflow: hidden;
+          background: #0b0b0e;
+          color: #ffffff;
+          padding-top: clamp(30px, 5vw, 50px);
+          padding-bottom: clamp(72px, 8vw, 112px);
+        }
+
+        .gc-readiness-bg {
+          position: absolute;
+          inset: 0;
+          z-index: 0;
+          pointer-events: none;
+        }
+
+        .gc-readiness-bg-img {
+          object-fit: cover;
+          object-position: center top;
+          opacity: 0.95;
+        }
+
+        .gc-readiness-intro {
+          position: relative;
+          z-index: 1;
+          text-align: center;
+          max-width: 980px;
+          margin: 0 auto clamp(40px, 5vw, 60px);
+        }
+
+        .gc-readiness-eyebrow {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 14px;
+          margin: 0 0 18px;
+          font-size: clamp(20px, 0.8vw, 13.5px);
+          font-weight: 800;
+          letter-spacing: 0.22em;
+          text-transform: uppercase;
+          color: #ffdb00;
+        }
+
+        .gc-readiness-eyebrow-line {
+          display: inline-block;
+          width: 36px;
+          height: 2px;
+          background: #ffdb00;
+          border-radius: 999px;
+          flex-shrink: 0;
+        }
+
+        .gc-readiness-title {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 2px;
+          margin: 0 0 20px;
+          font-size: clamp(2.2rem, 4vw, 3.8rem);
+          font-weight: 900;
+          line-height: 1.14;
+          letter-spacing: -0.04em;
+          text-align: center;
+          color: #ffffff;
+        }
+
+        .gc-readiness-highlight {
+          color: #ffffff;
+        }
+
+        .gc-readiness-desc {
+          max-width: 760px;
+          margin: 0 auto;
+          font-size: clamp(19px, 1.05vw, 16px);
+          line-height: 1.68;
+          text-align: center;
+          color: #b4b4bb;
+          font-weight: 400;
         }
 
         .gc-readiness-grid {
+          position: relative;
+          z-index: 1;
           width: 100%;
-          max-width: 1180px;
+          max-width: 1320px;
           margin: 0 auto;
         }
 
         .gc-readiness-card {
-          min-width: 0;
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          justify-content: flex-start;
+          height: auto;
           min-height: 250px;
-          padding: clamp(28px, 3vw, 40px);
-          border: 1px solid rgba(255, 255, 255, .12);
-          border-radius: 24px;
-          background: rgba(255, 255, 255, .06);
+          overflow: hidden;
+          border: 1px solid rgba(255, 255, 255, 0.08);
+          border-radius: 20px;
+          background: linear-gradient(180deg, #18181c 0%, #111114 60%, #0d0d10 100%);
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+          text-align: left;
+          transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .gc-readiness-card:hover {
+          transform: translateY(-4px);
+          border-color: rgba(255, 255, 255, 0.16);
+          box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+        }
+
+        .gc-readiness-card-content {
+          position: relative;
+          z-index: 2;
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          padding: 24px 22px;
+          flex: 1 1 auto;
+          min-width: 0;
+        }
+
+        .gc-readiness-icon-circle {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 44px;
+          height: 44px;
+          border-radius: 50%;
+          background: #ffdb00;
+          color: #111111;
+          flex-shrink: 0;
+          box-shadow: 0 4px 14px rgba(255, 219, 0, 0.35);
+        }
+
+        .gc-readiness-card-title {
+          display: flex;
+          flex-direction: column;
+          margin: 16px 0 0;
+          font-size: clamp(20px, 1.3vw, 1.35rem);
+          font-weight: 800;
+          line-height: 1.2;
+          letter-spacing: -0.02em;
+          color: #ffffff;
           text-align: left;
         }
 
-        .gc-readiness-icon {
-          color: #ffdb00;
+        .gc-readiness-card-bar {
+          display: inline-block;
+          width: 24px;
+          height: 2px;
+          background: #ffdb00;
+          border-radius: 999px;
+          margin: 12px 0 12px;
+          flex-shrink: 0;
         }
 
-        .gc-readiness-title {
-          margin: 24px 0 0;
-          font-size: clamp(1.35rem, 1.7vw, 1.7rem);
-          line-height: 1.25;
-          text-align: left;
-        }
-
-        .gc-readiness-text {
-          margin: 18px 0 0;
-          color: #d4d4d8;
-          font-size: 1rem;
-          line-height: 1.7;
+        .gc-readiness-card-desc {
+          margin: 0;
+          font-size: clamp(17px, 0.88vw, 13.5px);
+          line-height: 1.5;
+          color: #b0b0b8;
           text-align: left;
         }
 
@@ -753,7 +1460,7 @@
           text-align: center;
         }
 
-        .gc-standard-statement > svg {
+        .gc-standard-statement>svg {
           display: block;
           margin: 0 auto 24px;
         }
@@ -787,7 +1494,7 @@
           text-align: left;
         }
 
-        .gc-benchmark-section .gc-section-intro > p:first-child {
+        .gc-benchmark-section .gc-section-intro>p:first-child {
           color: #ffdb01 !important;
           text-align: left;
         }
@@ -818,7 +1525,7 @@
           box-shadow: none;
         }
 
-        .gc-benchmark-section .gc-standard-statement > svg {
+        .gc-benchmark-section .gc-standard-statement>svg {
           margin: 0 0 24px;
           color: #ffdb01;
         }
@@ -1020,32 +1727,82 @@
         }
 
         /* Home-page-aligned typography scale */
-        .global-capability-page .gc-section-intro > p:first-child,
-        .global-capability-page .gc-travel-eyebrow,
-        .global-capability-page .gc-final-cta-kicker { font-size: clamp(17px, 1.35vw, 20px); }
-        .global-capability-page .gc-section-intro-title { font-size: clamp(42px, 4.8vw, 65px) !important; }
-        .global-capability-page .gc-section-intro-text { font-size: clamp(19px, 1.55vw, 22px) !important; line-height: 1.6; }
-        .global-capability-page .gc-point-label { font-size: clamp(18px, 1.45vw, 21px); }
-        .global-capability-page .gc-global-story-title { font-size: clamp(42px, 4.4vw, 62px); }
-        .global-capability-page .gc-global-story-copy p { font-size: clamp(19px, 1.5vw, 22px); }
-        .global-capability-page .gc-travel-title { font-size: clamp(44px, 5vw, 68px); }
-        .global-capability-page .gc-travel-copy { font-size: clamp(19px, 1.5vw, 22px); }
-        .global-capability-page .gc-scale-card-title,
-        .global-capability-page .gc-capability-title,
-        .global-capability-page .gc-readiness-title { font-size: clamp(24px, 2.2vw, 30px); }
-        .global-capability-page .gc-scale-card-text,
-        .global-capability-page .gc-capability-text,
-        .global-capability-page .gc-readiness-text { font-size: clamp(18px, 1.45vw, 21px); }
-        .global-capability-page .gc-standards-title { font-size: clamp(40px, 4vw, 56px); }
+        .global-capability-page .gc-section-intro>p:first-child,
+        .global-capability-page .gc-final-cta-kicker {
+          font-size: clamp(17px, 1.35vw, 20px);
+        }
+
+        .global-capability-page .gc-travel-eyebrow {
+          font-size: clamp(19px, 0.9vw, 14px) !important;
+          letter-spacing: 0.16em !important;
+          font-weight: 800 !important;
+        }
+
+        .global-capability-page .gc-section-intro-title {
+          font-size: clamp(42px, 4.8vw, 65px) !important;
+        }
+
+        .global-capability-page .gc-section-intro-text {
+          font-size: clamp(19px, 1.55vw, 22px) !important;
+          line-height: 1.6;
+        }
+
+        .global-capability-page .gc-point-label {
+          font-size: clamp(18px, 1.45vw, 21px);
+        }
+
+        .global-capability-page .gc-global-story-title {
+          font-size: clamp(30px, 3.2vw, 48px);
+          line-height: 1.15;
+        }
+
+        .global-capability-page .gc-global-story-desc {
+          font-size: clamp(17px, 1.38vw, 20px) !important;
+          line-height: 1.72 !important;
+        }
+
+        .global-capability-page .gc-travel-title {
+          font-size: clamp(38px, 2.3vw, 36px) !important;
+          line-height: 1.18 !important;
+        }
+
+        .global-capability-page .gc-travel-copy {
+          font-size: clamp(20px, 1.15vw, 18px) !important;
+          line-height: 1.72 !important;
+          text-align: justify;
+        }
+
+        .global-capability-page .gc-standards-title {
+          font-size: clamp(40px, 4vw, 56px);
+        }
+
         .global-capability-page .gc-standards-text,
-        .global-capability-page .gc-standard-statement p { font-size: clamp(19px, 1.5vw, 22px); }
-        .global-capability-page .gc-standard-statement strong { font-size: clamp(30px, 3vw, 42px); }
-        .global-capability-page .gc-final-cta-button { font-size: 18px; }
+        .global-capability-page .gc-standard-statement p {
+          font-size: clamp(19px, 1.5vw, 22px);
+        }
+
+        .global-capability-page .gc-standard-statement strong {
+          font-size: clamp(30px, 3vw, 42px);
+        }
+
+        .global-capability-page .gc-final-cta-button {
+          font-size: 18px;
+        }
 
         @media (max-width: 900px) {
           .gc-global-story {
             grid-template-columns: 1fr;
-            gap: 30px;
+            gap: 28px;
+            padding: 36px 28px;
+          }
+
+          .gc-global-story-divider {
+            display: none;
+          }
+
+          .gc-travel-image-card {
+            height: clamp(200px, 36vw, 280px);
+            border-radius: 24px;
           }
 
           .gc-global-story-title,
@@ -1058,8 +1815,163 @@
             gap: 36px;
           }
 
-          .gc-travel-title {
-            max-width: 900px;
+          .gc-travel-content-card {
+            grid-template-columns: minmax(0, 1.15fr) 1.5px minmax(0, 1fr);
+            gap: 24px;
+            padding: 30px 24px;
+            border-radius: 24px;
+          }
+
+          .gc-travel-globe-col {
+            grid-column: 1 / -1;
+            justify-content: center;
+            margin-top: 10px;
+          }
+
+          .gc-travel-globe-card {
+            max-width: 360px;
+          }
+
+          .gc-scale-header-panel {
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-bottom: 36px;
+          }
+
+          .gc-scale-divider {
+            display: none;
+          }
+
+          .gc-scale-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+          }
+
+          .gc-scale-flip-card {
+            height: 220px;
+          }
+
+          .gc-scale-back-title {
+            font-size: 19px !important;
+          }
+
+          .gc-scale-back-desc {
+            font-size: 15.5px;
+            line-height: 1.62;
+          }
+
+          /* Section 06 – Performance section mobile padding & clearance */
+          .gc-performance-section {
+            padding-bottom: 56px;
+          }
+
+          /* Section 06 – mobile: full-card background image with text overlay */
+          .gc-capability-card {
+            position: relative;
+            flex-direction: row;
+            height: 200px;
+            min-height: 200px;
+            overflow: hidden;
+          }
+
+          .gc-capability-content {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            max-width: 100%;
+            min-height: unset;
+            padding: 20px 20px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: flex-end;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.18) 55%, rgba(0, 0, 0, 0.0) 100%);
+            border-radius: 18px;
+            overflow: hidden;
+          }
+
+          .gc-capability-icon {
+            margin-bottom: 8px;
+            filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.5));
+          }
+
+          .global-capability-page .gc-capability-title {
+            margin: 0 0 5px 0;
+            font-size: 17px;
+            font-weight: 800;
+            line-height: 1.28;
+            letter-spacing: -0.01em;
+            color: #ffffff;
+            text-wrap: balance;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+          }
+
+          .global-capability-page .gc-capability-text {
+            margin: 0;
+            font-size: 12.5px;
+            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.88);
+            text-wrap: normal;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+          }
+
+          /* Restore image col to full-card absolute cover */
+          .gc-capability-img-col {
+            position: absolute;
+            inset: 0;
+            top: 0;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 18px;
+            overflow: hidden;
+            z-index: 1;
+            flex: none;
+            max-width: 100%;
+            background: #ffffff;
+          }
+
+          /* Hide the left-fade element — not needed for full-card layout */
+          .gc-capability-img-fade {
+            display: none;
+          }
+
+          .gc-capability-img {
+            object-fit: cover;
+            filter: grayscale(1) contrast(1.08) !important;
+            -webkit-filter: grayscale(1) contrast(1.08) !important;
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: crisp-edges;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+          }
+
+          /* Per-card focal point: subject on right side of each image */
+          .gc-capability-grid>article:nth-child(1) .gc-capability-img {
+            object-position: 80% center;
+            transform: none;
+          }
+
+          .gc-capability-grid>article:nth-child(2) .gc-capability-img {
+            object-position: 82% center;
+            transform: none;
+          }
+
+          .gc-capability-grid>article:nth-child(3) .gc-capability-img {
+            object-position: 78% center;
+            transform: none;
+          }
+
+          /* Section 07 – pills wrap on tablet */
+          .gc-reliability-pill {
+            white-space: normal;
+          }
+
+          /* Beyond Borders Section – tablet */
+          .gc-readiness-card {
+            height: auto;
+            min-height: 270px;
           }
 
           .gc-faq-section {
@@ -1075,6 +1987,14 @@
         }
 
         @media (max-width: 640px) {
+          .gc-performance-section .gc-perf-title {
+            width: min(100%, 430px);
+            margin: 0 auto clamp(24px, 6vw, 28px);
+            font-size: clamp(1.5rem, 6vw, 1.65rem);
+            line-height: 1.18;
+            text-wrap: balance;
+          }
+
           .gc-standards-framework {
             min-height: 0;
             padding: 30px 22px;
@@ -1124,7 +2044,7 @@
             margin-top: 24px;
           }
 
-          .gc-standards-expanded-map-motion > img {
+          .gc-standards-expanded-map-motion>img {
             height: auto;
             min-height: 0;
             opacity: .4;
@@ -1169,8 +2089,8 @@
 
         @media (max-width: 480px) {
           .gc-global-story {
-            padding: 26px 22px;
-            border-radius: 22px;
+            padding: 24px 18px;
+            border-radius: 20px;
           }
 
           .gc-global-story-title,
@@ -1178,28 +2098,197 @@
             padding-inline: 0;
           }
 
-          .gc-travel-heading {
-            text-align: left;
+          .gc-global-story-callout {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 14px 16px;
           }
 
-          .gc-travel-eyebrow {
-            justify-content: flex-start;
+          .gc-corner-tl,
+          .gc-corner-br {
+            width: 70px;
+          }
+
+          .gc-travel-content-card {
+            grid-template-columns: 1fr;
+            gap: 20px;
+            padding: 24px 18px;
+            border-radius: 20px;
+          }
+
+          .gc-travel-divider {
+            display: none;
+          }
+
+          .gc-travel-globe-col {
+            justify-content: center;
+            margin-top: 6px;
+          }
+
+          .gc-travel-globe-card {
+            max-width: 100%;
           }
 
           .gc-travel-title {
-            margin-top: 22px;
-            font-size: clamp(2.15rem, 11vw, 3rem);
+            margin-top: 0;
+            font-size: clamp(22px, 6vw, 28px) !important;
+            line-height: 1.2 !important;
+          }
+
+          .gc-travel-image-card {
+            height: 180px;
+            border-radius: 18px;
+          }
+
+          .gc-travel-image-bar {
+            display: none;
+          }
+
+          .gc-scale-header-panel {
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin-bottom: 28px;
+          }
+
+          .gc-scale-divider {
+            display: none;
+          }
+
+          .gc-scale-grid {
+            grid-template-columns: 1fr;
+            gap: 16px;
+          }
+
+          .gc-scale-flip-card {
+            height: 210px;
+          }
+
+          .gc-scale-front-content,
+          .gc-scale-back-content {
+            padding: 18px 20px;
+          }
+
+          .gc-scale-back-title {
+            font-size: 18px !important;
+            margin-bottom: 6px;
+          }
+
+          .gc-scale-back-desc {
+            font-size: 14.5px;
+            line-height: 1.58;
+          }
+
+          /* Section 06 – mobile: single column, correct height and generous spacing */
+          .gc-performance-section {
+            padding-bottom: 64px;
+          }
+
+          .gc-capability-card {
+            height: 185px;
+            min-height: 185px;
+          }
+
+          .gc-capability-content {
+            padding: 16px 16px 16px;
+            min-height: unset;
+          }
+
+          .gc-capability-icon {
+            margin-bottom: 6px;
+          }
+
+          .global-capability-page .gc-capability-title {
+            margin: 0 0 4px 0;
+            font-size: 20px;
+            line-height: 1.28;
+            letter-spacing: -0.01em;
+          }
+
+          .global-capability-page .gc-capability-text {
+            margin: 0;
+            font-size: 16px;
+            line-height: 1.48;
+            color: rgba(255, 255, 255, 0.88);
+          }
+
+          .gc-capability-img-col {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+          }
+
+          /* Keep focal points, no scale transforms needed */
+          .gc-capability-grid>article:nth-child(1) .gc-capability-img {
+            object-position: 80% center;
+            transform: none;
+          }
+
+          .gc-capability-grid>article:nth-child(2) .gc-capability-img {
+            object-position: 82% center;
+            transform: none;
+          }
+
+          .gc-capability-grid>article:nth-child(3) .gc-capability-img {
+            object-position: 78% center;
+            transform: none;
+          }
+
+          /* Section 07 – mobile: compact panel */
+          .gc-reliability-panel {
+            padding: 36px 20px;
+            border-radius: 16px;
+          }
+
+          .gc-reliability-title {
+            font-size: clamp(1.5rem, 7vw, 2rem);
+          }
+
+          .gc-reliability-pills {
+            display: grid;
+            grid-template-columns: 1fr;
+            align-items: stretch;
+            gap: 4px;
+          }
+
+          .gc-reliability-pill {
+            width: 100%;
+            min-height: 0;
+            height: auto;
+            flex: none;
+            box-sizing: border-box;
+            display: grid;
+            grid-template-columns: 32px minmax(0, 1fr);
+            column-gap: 10px;
+            align-items: center;
+            justify-content: initial;
+            padding: 4px 12px;
+            font-size: clamp(1rem, 4.1vw, 1.125rem);
+            line-height: 1.2;
             text-align: left;
+            white-space: normal;
           }
 
-          .gc-travel-image {
+          .gc-reliability-pill > span:last-child {
+            min-width: 0;
+            text-align: left;
+            text-wrap: balance;
+            font-size: inherit;
+          }
+
+          /* Beyond Borders Section – mobile */
+          .gc-readiness-title {
+            font-size: clamp(1.8rem, 7vw, 2.3rem);
+          }
+
+          .gc-readiness-card {
+            height: auto;
             min-height: 260px;
-            border-radius: 20px;
           }
 
-          .gc-travel-copy {
-            padding: 32px 26px 28px;
-            border-radius: 20px;
+          .gc-readiness-card-content {
+            padding: 22px 20px;
           }
 
           .gc-faq-section {
@@ -1226,16 +2315,21 @@
           display: inline-block;
           opacity: 0;
           transform: translateY(28px);
-          animation: gc-title-in 0.8s cubic-bezier(.2,.8,.2,1) forwards;
+          animation: gc-title-in 0.8s cubic-bezier(.2, .8, .2, 1) forwards;
         }
 
-        .gc-hero-title span:nth-child(2) { animation-delay: .10s; }
-        .gc-hero-title span:nth-child(4) { animation-delay: .20s; }
+        .gc-hero-title span:nth-child(2) {
+          animation-delay: .10s;
+        }
+
+        .gc-hero-title span:nth-child(4) {
+          animation-delay: .20s;
+        }
 
         .gc-card-rise {
           opacity: 0;
           transform: translateY(24px);
-          animation: gc-title-in 0.85s cubic-bezier(.2,.8,.2,1) forwards;
+          animation: gc-title-in 0.85s cubic-bezier(.2, .8, .2, 1) forwards;
           animation-delay: .30s;
         }
 
@@ -1247,6 +2341,7 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
+
           .gc-hero-title span,
           .gc-card-rise {
             opacity: 1;
@@ -1256,8 +2351,9 @@
 
           .gc-scale-card,
           .gc-scale-card::after,
-          .gc-scale-card-text {
-            transition: none;
+          .gc-scale-card-text,
+          .gc-scale-flip-inner {
+            transition: none !important;
           }
         }
 

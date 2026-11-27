@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import "../../style/home/faq.css";
 import Faq from "@/components/home/Faq";
+import MobileEyebrowIconAlignment from "@/components/shared/MobileEyebrowIconAlignment";
 import {
   ArrowRight,
   BarChart3,
@@ -176,10 +177,10 @@ export default function LeadershipExecutionTeam() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
       <section className="bm-hero-section-industries">
-        <div className="bm-industries-hero-badge">
+        <MobileEyebrowIconAlignment className="bm-industries-hero-badge">
           <span className="bm-industries-hero-badge__icon"><Users size={14} color="black" /></span>
           <p className="bm-industries-hero-badge__text">Integrated leadership. Disciplined execution.</p>
-        </div>
+        </MobileEyebrowIconAlignment>
         <h1 className="bm-industries-hero-title">
           Leadership &amp; <br />
           <span className="highlight">Execution Team</span>

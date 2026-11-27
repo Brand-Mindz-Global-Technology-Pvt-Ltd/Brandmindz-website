@@ -1,0 +1,567 @@
+/* ==========================================================================
+   Brand Mindz - Premium Blog Article UI (Reference: brandmindz_article_ui.png)
+   Uses ONLY Brand Mindz palette: Yellow (#ffdb00), Black (#111111), White (#ffffff)
+   ========================================================================== */
+
+.bm-article-wrapper {
+  background: #ffffff;
+  color: #1a1a1a;
+  min-height: 80vh;
+  padding-top: clamp(32px, 5vw, 56px);
+  padding-bottom: clamp(60px, 8vw, 110px);
+  font-family: inherit;
+}
+
+/* Desktop Grid Layout with sticky sidebar alongside header & main */
+.bm-article-container {
+  width: min(1200px, 92%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 310px minmax(0, 1fr);
+  grid-template-areas:
+    "sidebar header"
+    "sidebar main";
+  column-gap: clamp(2.5rem, 4vw, 4rem);
+  row-gap: 20px;
+  align-items: start;
+}
+
+/* ==========================================================================
+   Article Header (Breadcrumb, Category, Title)
+   ========================================================================== */
+
+.bm-article-header {
+  grid-area: header;
+  margin-bottom: 8px;
+}
+
+.bm-article-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.bm-article-back-link {
+  display: inline-flex;
+  align-items: center;
+  color: #555555;
+  font-size: 14.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.bm-article-back-link:hover {
+  color: #111111;
+}
+
+.bm-article-category-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #111111;
+}
+
+.bm-article-category-tag span:first-child {
+  background: #f4f4f4;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.bm-meta-sep {
+  color: #bbbbbb;
+}
+
+.bm-article-category-tag time {
+  color: #777777;
+  font-weight: 500;
+}
+
+.bm-article-title {
+  font-size: clamp(30px, 3.8vw, 44px);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: #111111;
+  margin: 0;
+}
+
+/* ==========================================================================
+   Left Sticky Sidebar: "IN THIS ARTICLE"
+   ========================================================================== */
+
+.bm-article-sidebar {
+  grid-area: sidebar;
+  position: sticky;
+  top: 100px;
+  align-self: start;
+  height: fit-content;
+  /* NOTE: overflow-y must NOT be set on the sticky element itself —
+     it creates a new scroll container which breaks position:sticky
+     in Chrome, Safari and Firefox. Inner scrolling is handled below. */
+}
+
+/* Inner scrollable list when TOC is very long on small laptops */
+.bm-toc-card {
+  background: #ffffff;
+  border: 1px solid #ebebeb;
+  border-radius: 16px;
+  padding: 24px 20px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.03);
+  max-height: calc(100vh - 130px);
+  overflow-y: auto;
+}
+
+/* Subtle scrollbar when inner card needs scrolling */
+.bm-toc-card::-webkit-scrollbar {
+  width: 4px;
+}
+.bm-toc-card::-webkit-scrollbar-thumb {
+  background: #e0e0e0;
+  border-radius: 4px;
+}
+
+.bm-toc-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.bm-toc-heading {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #111111;
+  margin: 0;
+}
+
+/* Toggle button visible only on mobile */
+.bm-toc-toggle-btn {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  background: #f4f4f4;
+  border: none;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #333333;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.bm-toc-toggle-btn:hover {
+  background: #eaeaea;
+}
+
+.bm-toc-toggle-icon {
+  font-size: 9px;
+}
+
+/* Navigation List */
+.bm-toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bm-toc-item {
+  margin: 0;
+  padding: 0;
+}
+
+.bm-toc-link {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  text-decoration: none;
+  padding: 7px 10px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.bm-toc-link:hover {
+  background: #fbfbfb;
+}
+
+.bm-toc-number {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: #f1f1f1;
+  color: #666666;
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 1px;
+  transition: all 0.2s ease;
+}
+
+.bm-toc-number.active {
+  background: #ffdb00;
+  color: #111111;
+  box-shadow: 0 2px 8px rgba(255, 219, 0, 0.4);
+}
+
+.bm-toc-text {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #555555;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.bm-toc-link.active .bm-toc-text {
+  color: #111111;
+  font-weight: 700;
+}
+
+.bm-toc-link:hover .bm-toc-text {
+  color: #111111;
+}
+
+/* ==========================================================================
+   Main Article Content
+   ========================================================================== */
+
+.bm-article-main {
+  grid-area: main;
+  min-width: 0;
+  background: #ffffff;
+}
+
+.bm-article-body {
+  font-size: 17.5px;
+  line-height: 1.8;
+  color: #2e2e2e;
+}
+
+.bm-article-body p {
+  margin: 0 0 1.6em;
+}
+
+/* Section Headings with Brand Mindz Yellow Accent */
+.bm-article-section {
+  scroll-margin-top: 110px;
+  margin-top: 48px;
+}
+
+.bm-section-h2 {
+  font-size: clamp(23px, 2.3vw, 29px);
+  font-weight: 800;
+  line-height: 1.3;
+  color: #111111;
+  margin: 0 0 20px 0;
+  border-left: 4px solid #ffdb00;
+  padding-left: 16px;
+  letter-spacing: -0.015em;
+}
+
+.bm-section-h3 {
+  font-size: clamp(18px, 1.8vw, 21px);
+  font-weight: 700;
+  line-height: 1.35;
+  color: #111111;
+  margin: 36px 0 14px 0;
+  letter-spacing: -0.01em;
+}
+
+/* Callout Box with Yellow Left Accent */
+.bm-article-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background: #fffdf0;
+  border: 1px solid #ffefa0;
+  border-left: 4px solid #ffdb00;
+  border-radius: 12px;
+  padding: 22px 24px;
+  margin: 32px 0;
+  box-shadow: 0 2px 14px rgba(255, 219, 0, 0.08);
+}
+
+.bm-callout-icon {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #ffdb00;
+  color: #111111;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 900;
+  margin-top: 2px;
+}
+
+.bm-callout-text {
+  margin: 0 !important;
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1.65;
+  color: #111111;
+}
+
+.bm-questions-callout {
+  margin: 24px 0 32px;
+}
+
+.bm-callout-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.bm-callout-summary {
+  margin: 16px 0 0 0 !important;
+  font-size: 16px;
+  font-weight: 700;
+  color: #111111;
+}
+
+/* Bullet Lists */
+.bm-bullet-list {
+  list-style: none;
+  margin: 16px 0 24px 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bm-bullet-list li {
+  position: relative;
+  padding-left: 24px;
+  font-size: 17px;
+  line-height: 1.65;
+  color: #2b2b2b;
+}
+
+.bm-bullet-list li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 10px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffdb00;
+}
+
+.bm-feature-bullets {
+  margin: 24px 0 28px 0;
+  gap: 14px;
+}
+
+.bm-feature-bullets li {
+  font-weight: 500;
+  color: #1c1c1c;
+}
+
+/* ==========================================================================
+   FAQ Section
+   ========================================================================== */
+
+.bm-faq-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 24px;
+  margin-bottom: 32px;
+}
+
+.bm-faq-card {
+  background: #ffffff;
+  border: 1px solid #eaeaea;
+  border-radius: 14px;
+  padding: 22px 26px;
+  transition: all 0.2s ease;
+}
+
+.bm-faq-card:hover {
+  border-color: #d6d6d6;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.03);
+}
+
+.bm-faq-question {
+  font-size: 17.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #111111;
+  margin: 0 0 10px 0;
+}
+
+.bm-faq-answer {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #444444;
+  margin: 0 !important;
+}
+
+/* ==========================================================================
+   CTA Section
+   ========================================================================== */
+
+.bm-final-cta-section {
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.bm-cta-box {
+  background: #fbfbfb;
+  border: 1px solid #e7e7e7;
+  border-radius: 18px;
+  padding: clamp(28px, 4vw, 44px) clamp(24px, 3.5vw, 38px);
+  margin-top: 36px;
+  text-align: left;
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.02);
+}
+
+.bm-cta-box-title {
+  font-size: clamp(20px, 2vw, 24px);
+  font-weight: 800;
+  color: #111111;
+  margin: 0 0 10px 0;
+  line-height: 1.3;
+}
+
+.bm-cta-box-desc {
+  font-size: 16.5px;
+  line-height: 1.65;
+  color: #555555;
+  margin: 0 0 24px 0 !important;
+  max-width: 680px;
+}
+
+.bm-cta-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.bm-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffdb00;
+  color: #111111;
+  font-size: 15.5px;
+  font-weight: 700;
+  padding: 14px 30px;
+  border-radius: 999px;
+  text-decoration: none;
+  box-shadow: 0 4px 18px rgba(255, 219, 0, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bm-cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 22px rgba(255, 219, 0, 0.45);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints: Tablet & Mobile
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .bm-article-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  /* 1. Header is naturally first on mobile */
+  .bm-article-header {
+    width: 100%;
+    margin-bottom: 24px;
+  }
+
+  /* 2. Sidebar is naturally second (between title and content) */
+  .bm-article-sidebar {
+    position: static !important;
+    top: auto !important;
+    width: 100%;
+    margin-bottom: 36px;
+  }
+
+  .bm-toc-card {
+    padding: 18px 20px;
+    max-height: none !important;
+    overflow-y: visible !important;
+  }
+
+  .bm-toc-header-row {
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+  }
+
+  .bm-toc-toggle-btn {
+    display: inline-flex;
+  }
+
+  .bm-toc-nav.is-closed {
+    display: none;
+  }
+
+  .bm-toc-nav.is-open {
+    display: block;
+  }
+
+  .bm-toc-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  /* 3. Main article content is third */
+  .bm-article-main {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .bm-toc-list {
+    grid-template-columns: 1fr;
+  }
+
+  .bm-article-meta-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .bm-article-callout {
+    padding: 18px 18px;
+  }
+
+  .bm-faq-card {
+    padding: 18px 20px;
+  }
+
+  .bm-cta-box {
+    padding: 24px 20px;
+  }
+
+  .bm-cta-btn {
+    width: 100%;
+    text-align: center;
+  }
+}

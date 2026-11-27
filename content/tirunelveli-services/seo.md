@@ -10,7 +10,7 @@ That's where we can help.
 
 We are a trusted SEO company in Tirunelveli, helping businesses improve their Google rankings, attract more website visitors, and generate more enquiries. Our approach is simple — understand your business, find the right keywords, improve your website, and build a strategy that brings long-term results.
 
-**\[Talk to an SEO Specialist →\]  CTA**
+**\[Talk to an SEO Specialist \]  CTA**
 
 ---
 

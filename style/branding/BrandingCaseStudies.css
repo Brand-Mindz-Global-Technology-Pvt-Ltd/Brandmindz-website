@@ -251,6 +251,13 @@
     width: 100%;
     max-width: 469px;
   }
+
+  .bm-cs-grid-services > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 100%;
+    max-width: 469px;
+  }
 }
 
 @media (max-width: 1024px) {
@@ -269,6 +276,11 @@
   .bm-cs-grid-services {
     grid-template-columns: 1fr;
     width: 100%;
+  }
+
+  .bm-cs-grid-services > :last-child:nth-child(odd) {
+    grid-column: auto;
+    max-width: none;
   }
 
   .bm-cs-section {

@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import founderImage from "@/assets/HomeSection/about/210446c72e34182875e9edee3773a3ddc673e220.webp";
 import Image from "next/image";
+import MobileEyebrowIconAlignment from "@/components/shared/MobileEyebrowIconAlignment";
 
 export const metadata: Metadata = {
   title: "Brand Mindz Connect™ | Connecting Businesses, Creating Opportunities",
@@ -109,12 +110,12 @@ export default function BrandMindzConnect() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
       <section className="bm-hero-section-industries">
-        <div className="bm-industries-hero-badge">
+        <MobileEyebrowIconAlignment className="bm-industries-hero-badge">
           <span className="bm-industries-hero-badge__icon"><Network size={14} color="black" /></span>
           <p className="bm-industries-hero-badge__text">Connecting Businesses. Creating Opportunities.</p>
-        </div>
+        </MobileEyebrowIconAlignment>
         <h1 className="bm-industries-hero-title">Brand Mindz <span className="highlight">Connect™</span></h1>
-        <p className="bm-industries-hero-description">A trusted business community built to create meaningful opportunities between entrepreneurs, professionals, agencies, founders, and growing businesses.</p>
+        <p className="bm-industries-hero-description"><span className="connect-hero-description-line">A trusted business community built to create meaningful opportunities between entrepreneurs,</span>{" "}<span className="connect-hero-description-line">professionals, agencies, founders, and growing businesses.</span></p>
       </section>
 
       <section className="connect-manifesto" aria-label="Brand Mindz Connect shared growth values">

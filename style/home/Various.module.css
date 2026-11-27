@@ -179,7 +179,7 @@
   font-weight: 700;
   color: #000;
   /* margin-bottom: 5px; */
-  text-align: start;
+  text-align: right;
 }
 
 .authorRole {
@@ -531,9 +531,9 @@
 
   .testimonialLabel {
     font-size: 15px;
-    position: relative;
-    left: 0;
-    transform: none;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
     margin-left: 0;
     white-space: normal;
     letter-spacing: 1.5px;
@@ -543,7 +543,7 @@
     font-size: 17px;
     line-height: 1.5;
     margin-bottom: 22px;
-    text-align: left;
+    text-align: center !important;
   }
 
   .testimonialAuthor {
@@ -553,12 +553,12 @@
 
   .authorName {
     font-size: 16px;
-    text-align: left;
+    text-align: right;
   }
 
   .authorRole {
     font-size: 12px;
-    text-align: left;
+    text-align: right;
   }
 }
 
@@ -829,7 +829,7 @@
 }
 
 /* ===== IPAD / TABLET 700px–1024px ===== */
-@media (min-width: 700px) and (max-width: 1024px) {
+@media (min-width: 700px) and (max-width: 1180px) {
   .sectionContainer {
     width: 100%;
     height: auto !important;
@@ -845,7 +845,7 @@
 
   .masonryGrid {
     width: 100%;
-    height: 250px !important;
+    height: auto !important;
     grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: 10px;
     margin-top: 0 !important;

@@ -30,11 +30,6 @@ body{
   object-fit: contain;
 }
 
-.bm-trusted-logos-scroll:hover .bm-trusted-logos-track {
-  animation-play-state: paused;
-}
-
-
 @keyframes scrollLogos {
   0% {
     transform: translateX(0);

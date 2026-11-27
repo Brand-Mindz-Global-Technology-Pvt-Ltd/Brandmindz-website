@@ -210,6 +210,7 @@
     margin: 0;
     word-spacing: 2.5px;
     text-align: start;
+    text-align: justify;
 }
 
 .bl-client-header {
@@ -293,6 +294,7 @@
     font-size: 14px;
     color: #ccc;
     line-height: 1.4;
+    text-align: justify;
 }
 
 
@@ -356,6 +358,7 @@
 
 .social-media-cta-action .bm-hero-btn-bl {
     margin: 10px 0;
+    
 }
 
 .bl-stat-card h2 {
@@ -458,6 +461,7 @@
     text-align: start;
     padding-left: 20px;
     padding-bottom: 10px;
+    
 }
 
 .bm-offering-book-btn {
@@ -523,6 +527,8 @@
     gap: 15px;
     cursor: pointer;
     margin: 10px;
+     position: relative !important;
+    transform: translateX(20px) !important;
     justify-content: center;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);

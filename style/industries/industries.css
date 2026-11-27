@@ -242,7 +242,7 @@
   gap: 24px;
 }
 
-.bm-cs-card {
+.bm-industry-challenge-card {
   background: #ffffff;
   border-radius: 14px;
   padding: 24px;
@@ -251,7 +251,7 @@
   transition: all 0.3s ease;
 }
 
-.bm-cs-card:hover {
+.bm-industry-challenge-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
   border-color: rgba(255, 204, 0, 0.4);
@@ -277,7 +277,7 @@
   flex-shrink: 0;
 }
 
-.bm-cs-card.solution .bm-cs-icon-wrapper {
+.bm-industry-challenge-card.solution .bm-cs-icon-wrapper {
   background: rgba(255, 219, 0, 0.15);
   color: #1a1a1a;
 }
@@ -294,6 +294,7 @@
   line-height: 1.5;
   color: #555555;
   margin: 0;
+  text-align: justify;
 }
 
 /* Statistics Pane (Right Side) */
@@ -421,6 +422,57 @@
   line-height: 1.5;
 }
 
+/* The Industry CTA reuses the homepage button markup; keep its styles local
+   because the homepage banner stylesheet is not loaded on Industry pages. */
+.bm-industries-cta-section .bm-hero-btn {
+  background-color: #1a1a1a;
+  color: #ffffff;
+  border: none;
+  padding: 13px 15px;
+  border-radius: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.bm-industries-cta-section .bm-hero-btn:hover {
+  transform: translateY(-2px);
+  background-color: #000;
+}
+
+.bm-industries-cta-section .bm-hero-btn__icon {
+  flex: 0 0 auto;
+  background-color: black;
+  padding: 8px;
+  border: 2.5px solid #fff;
+  border-radius: 50%;
+  font-size: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bm-industries-cta-section .bm-hero-btn__text {
+  font-weight: 400;
+  font-size: 21px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  color: inherit;
+  white-space: nowrap;
+}
+
+.bm-industries-cta-section .bm-hero-btn__text strong {
+  padding-left: 5px;
+  font-weight: 700;
+  font-size: 23px;
+}
+
 /* Animations */
 @keyframes fadeInDown {
   from {
@@ -478,6 +530,12 @@
   .bm-challenge-solution-grid {
     grid-template-columns: 1fr;
     gap: 16px;
+    grid-auto-rows: auto;
+    align-items: start;
+  }
+  .bm-industry-challenge-card {
+    height: auto;
+    min-height: 0;
   }
   .bm-stat-value {
     font-size: 40px;
@@ -506,7 +564,7 @@
   .bm-industry-description {
     font-size: 16px;
   }
-  .bm-cs-card {
+  .bm-industry-challenge-card {
     padding: 16px;
   }
   .bm-cs-title {
@@ -517,6 +575,23 @@
   }
   .bm-industry-right-pane {
     padding: 24px 16px;
+  }
+
+  .bm-industries-cta-section .bm-hero-btn {
+    padding: 5px 10px;
+  }
+
+  .bm-industries-cta-section .bm-hero-btn__text {
+    font-size: 15px;
+  }
+
+  .bm-industries-cta-section .bm-hero-btn__text strong {
+    font-size: 16px;
+  }
+
+  .bm-industries-cta-section .bm-hero-btn__icon {
+    padding: 5px;
+    font-size: 15px;
   }
 }
 

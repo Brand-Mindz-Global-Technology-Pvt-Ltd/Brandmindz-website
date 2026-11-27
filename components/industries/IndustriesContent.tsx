@@ -299,7 +299,7 @@ const IndustriesContentInner = () => {
                   <div className="bm-challenge-solution-grid">
                     {/* Render Challenges */}
                     {currentData.challenges.map((item, index) => (
-                      <div key={`challenge-${index}`} className="bm-cs-card">
+                      <div key={`challenge-${index}`} className="bm-industry-challenge-card">
                         <div className="bm-cs-header">
                           <span className="bm-cs-icon-wrapper">
                             <FiAlertCircle />
@@ -312,7 +312,7 @@ const IndustriesContentInner = () => {
 
                     {/* Render Solutions */}
                     {currentData.solutions.map((item, index) => (
-                      <div key={`solution-${index}`} className="bm-cs-card solution">
+                      <div key={`solution-${index}`} className="bm-industry-challenge-card solution">
                         <div className="bm-cs-header">
                           <span className="bm-cs-icon-wrapper">
                             <FiCheckCircle />

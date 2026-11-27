@@ -177,7 +177,7 @@ export default function PartnerWithUs() {
           <p className="bm-industries-hero-badge__text">Confidential B2B Delivery Framework</p>
         </div>
         <h1 className="bm-industries-hero-title">Partner <span className="highlight">With Us</span></h1>
-        <p className="bm-industries-hero-description">Brand Mindz operates as a confidential white-label execution partner for agencies seeking structured performance delivery.</p>
+        <p className="bm-industries-hero-description"><span className="pw-hero-description-primary">Brand Mindz operates as a confidential white-label execution partner</span><span>for agencies seeking structured performance delivery.</span></p>
       </section>
 
       <section className="pw-manifesto" aria-label="Agency partnership promise">
