@@ -634,7 +634,17 @@ export default function BlogForm({
       if (file) {
         if (file.size > 5 * 1024 * 1024)
           throw Error("Featured image must be 5 MB or smaller.");
-        image = (await blogApi.upload(file)).data?.fileName || image;
+        const uploadResponse = await blogApi.upload(file);
+        const uploadedFileName = [
+          uploadResponse.data?.fileName,
+          "fileName" in uploadResponse ? uploadResponse.fileName : undefined,
+        ].find(
+          (value): value is string =>
+            typeof value === "string" && value.trim().length > 0,
+        );
+        if (!uploadedFileName)
+          throw Error("Image upload did not return a filename.");
+        image = uploadedFileName;
       }
       await blogApi.save(
         { ...form, image, ...(edit ? { blog_id: id } : {}) },
