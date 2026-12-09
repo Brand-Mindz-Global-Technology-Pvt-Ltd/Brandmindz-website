@@ -4,19 +4,26 @@ import React, { useEffect, useState, useMemo } from "react";
 import Link from "next/link";
 import type { BlogPost } from "@/lib/blogs";
 import { formatBlogDate } from "@/lib/blogs";
+import {
+  parseBlogContent,
+  type BlogHeading,
+  type ParsedBlogContent,
+} from "@/lib/blog-content";
 
-interface TocItem {
-  id: string;
-  number: number;
-  title: string;
-}
+type TocItem = BlogHeading;
 
 export default function BlogArticleView({ post }: { post: BlogPost }) {
   const [activeId, setActiveId] = useState<string>("");
   const [isMobileTocOpen, setIsMobileTocOpen] = useState<boolean>(false);
+  const parsedContent = useMemo(
+    () => parseBlogContent(post.content || ""),
+    [post.content],
+  );
 
   // Process the content into structured blocks
   const { toc } = useMemo(() => {
+    if (parsedContent.isHtml) return { toc: parsedContent.headings };
+
     const rawBlocks = (post.content || "")
       .split(/\n{2,}/)
       .map((b) => b.trim())
@@ -72,7 +79,7 @@ export default function BlogArticleView({ post }: { post: BlogPost }) {
     }
 
     return { toc: generatedToc };
-  }, [post.content]);
+  }, [parsedContent, post.content]);
 
   // Set up intersection observer for active TOC item
   useEffect(() => {
@@ -191,7 +198,11 @@ export default function BlogArticleView({ post }: { post: BlogPost }) {
             {isWebDevPost ? (
               <WebDevArticleContent />
             ) : (
-              <GenericArticleContent content={post.content || ""} toc={toc} />
+              <GenericArticleContent
+                content={post.content || ""}
+                toc={toc}
+                parsedContent={parsedContent}
+              />
             )}
           </div>
         </main>
@@ -723,10 +734,16 @@ function WebDevArticleContent() {
 function GenericArticleContent({
   content,
   toc,
+  parsedContent,
 }: {
   content: string;
   toc: TocItem[];
+  parsedContent: ParsedBlogContent;
 }) {
+  if (parsedContent.isHtml) {
+    return <>{parsedContent.rendered}</>;
+  }
+
   const blocks = content.split(/\n{2,}/).map((b) => b.trim()).filter(Boolean);
 
   return (
