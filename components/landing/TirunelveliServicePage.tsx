@@ -276,7 +276,7 @@ export function TirunelveliServicePage({
           ) : heroTagline ? (
             <FadeIn delay={0.28}><p className="tn-service-hero-tagline"><span className="text-grey">{heroTagline.beforeHighlight}</span>{" "}<span className="text-yellow">{heroTagline.highlight}</span></p></FadeIn>
           ) : null}
-          <FadeIn delay={0.35}><div className="bm-hero-action bm-tvl-hero-action"><Link href="/contact" className="bm-hero-btn"><span className="bm-hero-btn__icon"><FiChevronRight /></span><span className="bm-hero-btn__text">{isPerformancePage || isWebDevelopmentPage || isSmmPage ? "Talk\u00a0to\u00a0a " : "Talk to a "}<strong>{heroTitle} Specialist</strong></span></Link></div></FadeIn>
+          <FadeIn delay={0.35}><div className="bm-hero-action bm-tvl-hero-action"><Link href="/contact" className={`bm-hero-btn${isSmmPage ? " tn-smm-hero-cta" : ""}`}><span className="bm-hero-btn__icon"><FiChevronRight /></span><span className="bm-hero-btn__text">{isPerformancePage || isWebDevelopmentPage || isSmmPage ? "Talk\u00a0to\u00a0a " : "Talk to a "}<strong>{heroTitle} Specialist</strong></span></Link></div></FadeIn>
           <div className="bm-tvl-hero-logos"><LogoNewsTicker /></div>
         </section>
       )}

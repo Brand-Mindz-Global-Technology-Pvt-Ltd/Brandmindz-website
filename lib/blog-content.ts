@@ -171,6 +171,10 @@ function renderSanitizedNode(
     });
   }
 
+  if (tag === "hr" || tag === "br") {
+    return React.createElement(tag, { key });
+  }
+
   const props: { key: string; id?: string; className?: string } = { key };
   if (tag === "h2") {
     const heading = headingElements.get(node);

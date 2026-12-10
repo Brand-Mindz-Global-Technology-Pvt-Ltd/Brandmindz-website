@@ -61,11 +61,31 @@ export default async function BlogPage() {
             <div className="public-blog-grid">
               {posts.map((post) => {
                 const image = getBlogCardImage(post);
+                const imageSrc = typeof image === "string" ? image : image?.src;
                 return (
                   <article className="public-blog-card" key={post.blog_id}>
-                    <Link href={blogHref(post)} className="public-blog-image">
-                      {image ? <Image src={image} alt={post.title} fill sizes="(max-width: 760px) 100vw, 33vw" /> : <div className="public-blog-placeholder" />}
-                    </Link>
+                   <Link
+  href={blogHref(post)}
+  className="public-blog-image"
+>
+  {imageSrc ? (
+    <>
+      <div
+        className="public-blog-image-bg"
+        style={{ backgroundImage: `url("${imageSrc}")` }}
+        aria-hidden="true"
+      />
+
+      <img
+        src={imageSrc}
+        alt={post.title}
+        className="public-blog-card-image"
+      />
+    </>
+  ) : (
+    <div className="public-blog-placeholder" />
+  )}
+</Link>
                     <div className="public-blog-card-body">
                       <div className="public-blog-meta">
                         <span>{post.category || "Insights"}</span>

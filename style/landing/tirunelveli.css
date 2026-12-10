@@ -446,6 +446,17 @@
     padding: 64px 0;
   }
 
+  .bm-tvl-1 {
+    display: block;
+    width: 100%;
+    text-align: center;
+    font-size: clamp(20px, 5vw, 25px);
+    line-height: 1.15;
+    color: #ffffff;
+    margin: 0 auto;
+    box-sizing: border-box;
+  }
+
   .bm-app-about-highlights {
     gap: 16px;
     flex-wrap: wrap;
@@ -492,14 +503,14 @@
   }
 
 
-.bm-app-about-card {
-  padding: 30px 22px 28px;
-  border-radius: 20px;
-}
+  .bm-app-about-card {
+    padding: 30px 22px 28px;
+    border-radius: 20px;
+  }
 
-.bm-app-about-card-btn {
-  margin-left: 50px;
-}
+  .bm-app-about-card-btn {
+    margin-left: 50px;
+  }
 }
 
 
