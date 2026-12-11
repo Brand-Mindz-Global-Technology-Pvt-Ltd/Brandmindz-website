@@ -2,6 +2,7 @@ import Footer from "@/components/layout/footer";
 import Header from "@/components/layout/header";
 import { ContactUs } from '@/components/contactus/ContactUs'
 import { GetStartedSection } from '@/components/contactus/Contactform'
+import ContactFormAnchor from '@/components/contactus/ContactFormAnchor'
 import { TestimonialsSection } from '@/components/aboutus/Testimonials'
 import { MapSection } from '@/components/contactus/Mapsection'
 import type { Metadata } from "next";
@@ -38,6 +39,7 @@ export default function Aboutpage() {
                 <ContactUs />
                 <div id="contact-form" style={{ scrollMarginTop: "120px" }}>
                     <GetStartedSection />
+                    <ContactFormAnchor />
                 </div>
                 <MapSection />
                 <TestimonialsSection />

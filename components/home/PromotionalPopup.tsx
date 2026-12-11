@@ -31,6 +31,7 @@ function RocketIllustration() {
 
 export default function PromotionalPopup() {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const releaseScrollRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -46,7 +47,9 @@ export default function PromotionalPopup() {
       restoreScroll?.();
       restoreScroll = undefined;
       previousFocus?.focus({ preventScroll: true });
+      previousFocus = null;
     };
+    releaseScrollRef.current = cleanupModal;
     const show = () => {
       if (shownThisLoad || !dialog.isConnected || dialog.open) return;
       previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -77,6 +80,7 @@ export default function PromotionalPopup() {
       dialog.removeEventListener("close", cleanupModal);
       if (dialog.open) dialog.close();
       cleanupModal();
+      releaseScrollRef.current = null;
     };
   }, []);
 
@@ -106,7 +110,16 @@ export default function PromotionalPopup() {
           <p className={styles.eyebrow}><span><FaBolt /></span>Let’s Grow Your Business</p>
           <h2 id="promotion-title">Have a Project or<br className={styles.desktopBreak} /> Need a <span>Marketing Partner?</span></h2>
           <p id="promotion-description" className={styles.description}>Tell us your requirements and our team will get back to you shortly.</p>
-          <a href="/contact#contact-form" className={styles.contact} onClick={() => dialogRef.current?.close()}><span><ArrowRight /></span>Contact Us</a>
+          <a href="/contact#contact-form" className={styles.contact} onClick={(event) => {
+            dialogRef.current?.close();
+            // The native close event is asynchronous. Unlock synchronously
+            // before starting navigation, including on mobile Safari.
+            releaseScrollRef.current?.();
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            const destination = event.currentTarget.href;
+            requestAnimationFrame(() => window.location.assign(destination));
+          }}><span><ArrowRight /></span>Contact Us</a>
         </div>
         <svg className={styles.curve} viewBox="0 0 330 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110C110 50 220 130 330 0v110Z" fill="#ffdb00" /><path d="M0 110C110 68 230 143 330 35v75Z" fill="#202020" /></svg>
       </div>
