@@ -1,0 +1,99 @@
+.dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  width: min(56.25vw, 750px, calc((100dvh - 32px) * 2.1));
+  max-width: calc(100vw - 28px);
+  max-height: none;
+  container-type: inline-size;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  border-radius: clamp(18px, 2.8vw, 36px);
+  background: #fff;
+  color: #080808;
+  font-family: var(--font-afacad), sans-serif;
+  box-shadow: 0 24px 65px #0004;
+}
+.dialog *, .dialog *::before, .dialog *::after { box-sizing: border-box; }
+.dialog::backdrop { background: rgb(0 0 0 / 55%); backdrop-filter: blur(5px); }
+.dialog[open] { animation: popup-enter 280ms ease-out both; }
+.dialog[open]::backdrop { animation: overlay-enter 280ms ease-out both; }
+.panel { position: relative; isolation: isolate; display: grid; grid-template-columns: 30.5% minmax(0, 1fr); padding: 5.873cqw 3.492cqw 7.46cqw 3.016cqw; min-height: 46.825cqw; }
+.skyline {
+  position: absolute;
+  z-index: 0;
+  bottom: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.skyline img {
+  position: absolute;
+  display: block;
+  max-width: none;
+  height: auto;
+  /* Keep the original pencil strokes crisp while tinting them light grey. */
+  opacity: .9;
+  filter: contrast(1.2) brightness(0.95);
+}
+/* Actual Home artwork, cropped above its ground plane. No masks or gradients. */
+.skylineLeft {
+  left: 0;
+  width: 36%;
+  height: 16.1cqw;
+}
+.skylineLeft img { left: 0; bottom: -7cqw; width: 43cqw; }
+.skylineRight {
+  right: 0;
+  width: 48%;
+  height: 35cqw;
+  transform: scaleX(-1);
+}
+.skylineRight img { right: -14cqw; bottom: -15.7cqw; width: 93.4cqw; }
+.close { position: absolute; z-index: 2; top: 1.746cqw; right: 1.746cqw; width: 5.079cqw; height: 5.079cqw; border: 0; border-radius: 50%; display: grid; place-items: center; background: #f0f0f0; color: #080808; cursor: pointer; }
+.close svg { width: 2.698cqw; height: 2.698cqw; stroke-width: 2.6; }
+.illustration { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; border-right: 2px solid #e1e1e1; padding-right: 2.698cqw; }
+.illustration > svg { display: block; width: 100%; max-width: 25.397cqw; height: auto; }
+.content { min-width: 0; padding-left: 3.81cqw; position: relative; z-index: 1; }
+.eyebrow { display: flex; align-items: center; gap: 1.111cqw; margin: -5px 0 2.222cqw; font-size: 2.54cqw; font-weight: 650; line-height: 1.2; }
+.eyebrow > span { width: 3.175cqw; height: 3.175cqw; flex-shrink: 0; border-radius: 50%; background: #ffdb00; display: grid; place-items: center; font-size: 1.984cqw; }
+.content h2 { margin: 0 0 1.746cqw; font-size: 4.9cqw; line-height: 1.13; font-weight: 750; letter-spacing: -.7px; }
+.content h2 > span { color: #ffd000; }
+.description { margin: 0 0 2.698cqw; max-width: 51.587cqw; color: #606060; font-size: 2.54cqw; font-weight: 550; line-height: 1.2; }
+.contact { width: 30.159cqw; max-width: 100%; min-height: 7.302cqw; display: flex; align-items: center; gap: 2.778cqw; padding: 1.19cqw 2.381cqw; border-radius: 4.762cqw; background: #202020; color: white; font-size: 3.333cqw; font-weight: 650; line-height: 1; text-decoration: none; transition: background 150ms; }
+.contact > span { display: grid; place-items: center; flex-shrink: 0; width: 4.762cqw; height: 4.762cqw; border: 3px solid white; border-radius: 50%; }
+.contact svg { width: 2.698cqw; height: 2.698cqw; }
+.contact:hover { background: #000; }
+.close:focus { outline: none; }
+.dialog[data-keyboard-focus] .close:focus-visible { outline: 2px solid #202020; outline-offset: 3px; }
+.contact:focus-visible { outline: 3px solid #b88b00; outline-offset: 4px; }
+.curve { position: absolute; right: 0; bottom: 0; width: 27%; height: 8.73cqw; z-index: 1; pointer-events: none; }
+@keyframes popup-enter { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: scale(1); } }
+@keyframes overlay-enter { from { opacity: 0; } to { opacity: 1; } }
+
+@media (max-width: 1000px) {
+  .dialog { width: min(90vw, 750px, calc((100dvh - 32px) * 2.1)); }
+}
+@media (max-width: 640px) and (orientation: portrait) {
+  .dialog { width: min(400px, calc(100vw - 28px)); border-radius: 24px; }
+  .panel { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: min(5cqw, 2.5dvh) 6cqw min(11cqw, 5dvh); }
+  .close { width: 36px; height: 36px; top: 10px; right: 10px; }
+  .close svg { width: 22px; height: 22px; }
+  .illustration { border-right: 0; padding: 0; }
+  .illustration > svg { width: min(30cqw, 20dvh); max-width: none; height: auto; }
+  .content { padding: 0; }
+  .eyebrow { justify-content: center; font-size: min(5.6cqw, 3.5dvh); gap: 2cqw; margin: 0 0 min(4cqw, 2dvh); }
+  .eyebrow > span { width: min(8cqw, 5dvh); height: min(8cqw, 5dvh); font-size: min(5cqw, 3dvh); }
+  .content h2 { font-size: min(8.5cqw, 5.5dvh); margin-bottom: min(3.5cqw, 2dvh); }
+  .desktopBreak { display: none; }
+  .description { max-width: none; font-size: min(5.6cqw, 3.6dvh); margin-bottom: min(5cqw, 2.5dvh); }
+  .contact { width: 67cqw; font-size: min(7.3cqw, 4.5dvh); min-height: 0; gap: 5cqw; padding: min(2.5cqw, 1.5dvh) 5cqw; }
+  .contact > span { width: min(11cqw, 7dvh); height: min(11cqw, 7dvh); border-width: 2px; }
+  .contact svg { width: min(7cqw, 4dvh); height: min(7cqw, 4dvh); }
+  .curve { width: 42%; height: min(14cqw, 6dvh); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dialog[open], .dialog[open]::backdrop { animation: none; }
+  .contact { transition: none; }
+}

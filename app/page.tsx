@@ -1,6 +1,7 @@
 
 import { generateOrganizationSchema, generateWebsiteSchema } from "@/lib/seo"
 import Header from "@/components/layout/header"
+import PromotionalPopup from "@/components/home/PromotionalPopup"
 import { Banner } from "@/components/home/Banner"
 import Aboutus from "@/components/home/Aboutus"
 import Ouroffering from "@/components/home/Ouroffering"
@@ -66,6 +67,7 @@ export default async function HomePage() {
       />
 
       <Header />
+      <PromotionalPopup />
       <main>
         <Banner />
         <Aboutus />
