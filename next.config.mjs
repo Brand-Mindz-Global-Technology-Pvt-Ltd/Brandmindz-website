@@ -1,5 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  experimental: {
+    agentUpgrade: 'security',
+  },
   allowedDevOrigins: ['192.168.1.34'],
   typescript: {
     ignoreBuildErrors: true,
