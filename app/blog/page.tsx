@@ -3,6 +3,7 @@ import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import Header from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
+import PublicBlogCardImage from "@/components/blog/PublicBlogCardImage";
 import { blogFallbackImage, blogHref, blogImageUrl, formatBlogDate, getBlogs, type BlogPost } from "@/lib/blogs";
 import brandingBlogImage from "@/assets/tirunelveli/branding-concept.webp";
 import chatgptBlogImage from "@/assets/case-studies/chatgpt.png";
@@ -10,21 +11,21 @@ import appBlogImage from "@/assets/case-studies/app.png";
 import "../../style/blog.css";
 
 function getBlogCardImage(post: BlogPost): string | StaticImageData | null {
+  const apiImage = blogImageUrl(post);
+  if (apiImage) return apiImage;
+
   const slug = post.slug || "";
   const title = post.title || "";
   const category = post.category || "";
 
-  // 1. Branding Agency in Tirunelveli -> branding-concept.webp
   if (/branding/i.test(slug) || /branding/i.test(title) || /branding/i.test(category)) {
     return brandingBlogImage;
   }
 
-  // 2. ChatGPT Services -> chatgpt.png
   if (/chatgpt/i.test(slug) || /chatgpt/i.test(title) || /chatgpt/i.test(category)) {
     return chatgptBlogImage;
   }
 
-  // 3. App Development -> app.png
   if (
     /(app|application).?dev|mobile.?app/i.test(slug) ||
     /(app|application).?dev|mobile.?app/i.test(title) ||
@@ -33,8 +34,29 @@ function getBlogCardImage(post: BlogPost): string | StaticImageData | null {
     return appBlogImage;
   }
 
-  // Preserve existing card image logic for all other posts
-  return blogImageUrl(post) ?? blogFallbackImage(post);
+  return blogFallbackImage(post);
+}
+
+function getBlogCardFallback(post: BlogPost): string | StaticImageData | null {
+  const slug = post.slug || "";
+  const title = post.title || "";
+  const category = post.category || "";
+
+  if (/branding/i.test(slug) || /branding/i.test(title) || /branding/i.test(category)) {
+    return brandingBlogImage;
+  }
+  if (/chatgpt/i.test(slug) || /chatgpt/i.test(title) || /chatgpt/i.test(category)) {
+    return chatgptBlogImage;
+  }
+  if (
+    /(app|application).?dev|mobile.?app/i.test(slug) ||
+    /(app|application).?dev|mobile.?app/i.test(title) ||
+    /(app|application).?dev|mobile.?app/i.test(category)
+  ) {
+    return appBlogImage;
+  }
+
+  return blogFallbackImage(post);
 }
 
 export const metadata: Metadata = {
@@ -61,31 +83,16 @@ export default async function BlogPage() {
             <div className="public-blog-grid">
               {posts.map((post) => {
                 const image = getBlogCardImage(post);
-                const imageSrc = typeof image === "string" ? image : image?.src;
+                const fallback = getBlogCardFallback(post);
                 return (
                   <article className="public-blog-card" key={post.blog_id}>
-                   <Link
-  href={blogHref(post)}
-  className="public-blog-image"
->
-  {imageSrc ? (
-    <>
-      <div
-        className="public-blog-image-bg"
-        style={{ backgroundImage: `url("${imageSrc}")` }}
-        aria-hidden="true"
-      />
-
-      <img
-        src={imageSrc}
-        alt={post.title}
-        className="public-blog-card-image"
-      />
-    </>
-  ) : (
-    <div className="public-blog-placeholder" />
-  )}
-</Link>
+                    <Link href={blogHref(post)} className="public-blog-image">
+                      <PublicBlogCardImage
+                        title={post.title}
+                        image={typeof image === "string" ? image : image?.src ?? null}
+                        fallback={typeof fallback === "string" ? fallback : fallback?.src ?? null}
+                      />
+                    </Link>
                     <div className="public-blog-card-body">
                       <div className="public-blog-meta">
                         <span>{post.category || "Insights"}</span>
