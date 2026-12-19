@@ -131,6 +131,20 @@
   color: var(--adm-muted);
   font-size: 13px;
 }
+.admin-enquiries-table {
+  min-width: 760px;
+  table-layout: fixed;
+}
+.admin-enquiries-table th,
+.admin-enquiries-table td {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  vertical-align: top;
+}
+.admin-enquiries-table th:last-child,
+.admin-enquiries-table td:last-child {
+  width: 56px;
+}
 .admin-btn {
   display: inline-flex;
   align-items: center;

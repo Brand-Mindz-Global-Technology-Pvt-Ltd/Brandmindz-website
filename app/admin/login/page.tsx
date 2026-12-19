@@ -8,12 +8,16 @@ export default function LoginPage() {
   const [pass, setPass] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  async function submit(e: FormEvent) {
+  async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    // Autofill can update the inputs without firing React's onChange handler.
+    const fields = new FormData(e.currentTarget);
+    const username = String(fields.get("user_name") ?? "");
+    const password = String(fields.get("pass_word") ?? "");
     setLoading(true);
     setError("");
     try {
-      const r = await login(user, pass);
+      const r = await login(username, password);
       if (r.msg === "Success") {
         localStorage.setItem("adminUser", JSON.stringify(r.data || {}));
         localStorage.setItem("isLoggedIn", "true");
@@ -33,8 +37,11 @@ export default function LoginPage() {
         <p className="admin-muted">Sign in to BrandMindz Admin</p>
         {error && <div className="admin-error">{error}</div>}
         <div className="admin-field">
-          <label>Username</label>
+          <label htmlFor="admin-username">Username</label>
           <input
+            id="admin-username"
+            name="user_name"
+            autoComplete="username"
             className="admin-input"
             value={user}
             onChange={(e) => setUser(e.target.value)}
@@ -43,8 +50,11 @@ export default function LoginPage() {
           />
         </div>
         <div className="admin-field">
-          <label>Password</label>
+          <label htmlFor="admin-password">Password</label>
           <input
+            id="admin-password"
+            name="pass_word"
+            autoComplete="current-password"
             className="admin-input"
             type="password"
             value={pass}

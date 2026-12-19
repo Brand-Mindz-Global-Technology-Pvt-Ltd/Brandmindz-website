@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from 'next'
 import { Afacad } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import FloatingContactCTA from "@/components/layout/FloatingContactCTA";
+import ServiceEnquiryPopup from "@/components/landing/ServiceEnquiryPopup";
 import Script from 'next/script'
 import favicon from '@/assets/favicon/favicon.png'
 import './globals.css'
@@ -103,6 +104,7 @@ export default function RootLayout({
         {children}
         <Analytics />
         <FloatingContactCTA/>
+        <ServiceEnquiryPopup />
       </body>
     </html>
   )

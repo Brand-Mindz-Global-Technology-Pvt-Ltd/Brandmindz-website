@@ -31,8 +31,30 @@ export type Enquiry = {
   designation?: string;
   location?: string;
   message?: string;
+  serviceRequired?: string;
+  source?: string;
+  sourcePage?: string;
   created_at?: string;
   [key: string]: unknown;
+};
+
+export type ServicePopupEnquiry = {
+  stage: 3;
+  enquiryId: null;
+  name: string;
+  companyName: string;
+  designation: string;
+  phone: string;
+  email: string;
+  location: string;
+  serviceRequired: string;
+  industry: string;
+  detailedRequirement: string;
+  preferredConnection: string;
+  projectStart: string;
+  contactMode: string;
+  source: string;
+  sourcePage: string;
 };
 
 export async function adminFetch<T>(
@@ -86,6 +108,11 @@ export const blogApi = {
 
 export const enquiryApi = {
   list: () => adminFetch<Enquiry[]>("/contact/getEnq"),
+  submitServicePopup: (payload: ServicePopupEnquiry) =>
+    adminFetch<Record<string, unknown>>("/contact/save-progress", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
   byId: (enq_id: string) =>
     adminFetch<Enquiry[]>("/contact/getEnqByID", {
       method: "POST",
