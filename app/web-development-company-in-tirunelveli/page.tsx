@@ -7,8 +7,8 @@ const service = tirunelveliServicePages.webDevelopment;
 const canonicalUrl = `https://www.brandmindz.com/${service.slug}`;
 
 export const metadata: Metadata = {
-  title: service.title,
-  description: service.description,
+  title: { absolute: "Best Web Development Company in Tirunelveli | Brand Mindz" },
+  description: "Need a Best web development company in Tirunelveli? Brand Mindz builds business websites, online stores and custom web apps. Book a free consultation.",
   alternates: { canonical: canonicalUrl },
 };
 

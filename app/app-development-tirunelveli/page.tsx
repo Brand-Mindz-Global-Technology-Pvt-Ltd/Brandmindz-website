@@ -26,8 +26,8 @@ import { generateBreadcrumbSchema } from "@/lib/seo";
 const { meta } = tirunelveliAppDevelopmentData;
 
 export const metadata: Metadata = {
-  title: meta.title,
-  description: meta.description,
+  title: { absolute: "Mobile App Development Company in Tirunelveli | Brand Mindz" },
+  description: "Build a custom Android or iOS app with Brand Mindz in Tirunelveli. From booking systems to online stores, discuss your idea and request a project estimate.",
   keywords: meta.keywords,
   alternates: {
     canonical: meta.url,

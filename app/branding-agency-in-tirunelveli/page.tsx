@@ -7,8 +7,8 @@ const service = tirunelveliServicePages.branding;
 const canonicalUrl = `https://www.brandmindz.com/${service.slug}`;
 
 export const metadata: Metadata = {
-  title: service.title,
-  description: service.description,
+  title: { absolute: "Branding Agency in Tirunelveli | Brand Mindz Global" },
+  description: "Looking for a branding agency in Tirunelveli? Brand Mindz offers logo design, brand strategy, packaging and rebranding. Book a free consultation today.",
   alternates: { canonical: canonicalUrl },
 };
 

@@ -7,8 +7,8 @@ const service = tirunelveliServicePages.socialMediaManagement;
 const canonicalUrl = `https://www.brandmindz.com/${service.slug}`;
 
 export const metadata: Metadata = {
-  title: service.title,
-  description: service.description,
+  title: { absolute: "Social Media Management Company in Tirunelveli | Brand Mindz" },
+  description: "Looking for a social media management company in Tirunelveli? Brand Mindz manages Instagram, Facebook, Reels and ads. Book a free consultation.",
   alternates: { canonical: canonicalUrl },
 };
 
