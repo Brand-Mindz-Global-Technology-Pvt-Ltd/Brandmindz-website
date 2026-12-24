@@ -1,8 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // A separate output directory keeps isolated staging builds away from existing build artifacts.
+  ...(process.env.BRANDMINDZ_STAGING_BUILD === 'true' ? { distDir: '.next-case-study-staging' } : {}),
   allowedDevOrigins: ['192.168.1.34'],
   typescript: {
     ignoreBuildErrors: true,
+    ...(process.env.BRANDMINDZ_STAGING_BUILD === 'true' ? { tsconfigPath: 'tsconfig.case-study-staging.json' } : {}),
   },
   images: {
     unoptimized: true,

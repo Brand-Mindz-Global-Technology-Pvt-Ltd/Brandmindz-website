@@ -13,9 +13,26 @@ import arasanImage from "@/assets/case-studies/arasan.webp";
 import spacemanImage from "@/assets/case-studies/spaceman.webp";
 import wolfMagicImage from "@/assets/case-studies/wolfmagic.webp";
 import styles from "./case-study.module.css";
+import { cache } from 'react';
 
+import type { Metadata } from 'next';
+import { publicCaseStudiesEnabled, publishedCaseStudy, publicCaseStudyImage } from '@/lib/case-study-public-data';
+import { caseStudyPresentation } from '@/lib/case-study-public-presentation';
+import { CaseStudyArticle } from '@/components/casestudies/management/CaseStudyArticle';
+import { CaseStudyRefresh } from '@/components/casestudies/CaseStudyRefresh';
+export const dynamic = 'force-dynamic';
+const getPublishedCaseStudy = cache(publishedCaseStudy);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  if(!publicCaseStudiesEnabled())return {};
+  const {slug}=await params;
+  const record=await getPublishedCaseStudy(slug);
+  if(!record)notFound();
+  return {title:record.seoTitle || record.detailTitle,description:record.seoDescription || record.detailSummary,
+    alternates:{canonical:'https://www.brandmindz.com/case-studies/'+record.slug},
+    openGraph:{type:'article',title:record.seoTitle || record.detailTitle,description:record.seoDescription || record.detailSummary}};
+}
 interface CaseStudyPresentation {
-  fileName: string; category: string; title: string; summary: string; image?: StaticImageData;
+  fileName: string; category: string; title: string; summary: string; image?: StaticImageData | string;
   highlights: { value: string; label: string }[];
 }
 
@@ -47,9 +64,14 @@ function formatContent(content: string, presentation: CaseStudyPresentation) {
 
 export default async function CaseStudyPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const presentation = caseStudies[slug];
+  const enabled=publicCaseStudiesEnabled();
+  const record=enabled ? await getPublishedCaseStudy(slug) : null;
+  if(enabled && !record)notFound();
+  const assets: Record<string, StaticImageData> = { 'assets/case-studies/trucktaxi.webp': truckTaxiImage, 'assets/case-studies/arasan.webp': arasanImage, 'assets/case-studies/spaceman.webp': spacemanImage, 'assets/case-studies/wolfmagic.webp': wolfMagicImage };
+  const view=record ? caseStudyPresentation<StaticImageData | string, null>(record, ref=>assets[ref] || publicCaseStudyImage(ref),()=>null) : null;
+  const presentation = view ? {...view.detail,fileName:''} : caseStudies[slug];
   if (!presentation) notFound();
-  const content = await fs.readFile(path.join(process.cwd(), "public", "case-studies-content", presentation.fileName), "utf8");
+  const content = view ? view.content : await fs.readFile(path.join(process.cwd(), "public", "case-studies-content", presentation.fileName), "utf8");
 
   return <><Header /><main className={styles.page}>
     <section className={styles.hero}>
@@ -61,7 +83,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
       </div>
     </section>
     <section className={styles.highlights} aria-label="Case study highlights"><div className={styles.container}>{presentation.highlights.map((item) => <div className={styles.highlight} key={item.label}><strong>{item.value}</strong><span>{item.label}</span></div>)}</div></section>
-    <article className={styles.article}><div className={styles.articleIntro}><p>Case study</p><h2>The story behind the results</h2></div><div className={styles.prose}>{formatContent(content, presentation)}</div></article>
+    <article className={styles.article}><div className={styles.articleIntro}><p>Case study</p><h2>The story behind the results</h2></div><div className={styles.prose}>{view?.contentFormat === 'blocks' ? <CaseStudyArticle content={content} /> : formatContent(content, presentation)}</div></article>
     <section className={styles.cta}><div><p>Ready to grow?</p><h2>Let’s create your next success story.</h2></div><Link href="/contact" className={styles.ctaLink}>Talk to a growth specialist <ArrowUpRight size={19} /></Link></section>
-  </main><Footer /><CaseStudyPopup /></>;
+  {enabled && <CaseStudyRefresh />}</main><Footer /><CaseStudyPopup /></>;
 }

@@ -3,6 +3,8 @@ import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { LayoutDashboard, FileText, MessageSquare, LogOut } from "lucide-react";
+import { caseStudyAdminEnabled } from '@/lib/case-study-feature';
+import { revokeCaseStudySession } from '@/lib/case-study-auth-client';
 
 export function AdminShell({ children }: { children: ReactNode }) {
   const path = usePathname();
@@ -46,6 +48,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
             <MessageSquare />
             <span>Enquiries</span>
           </Link>
+          {caseStudyAdminEnabled() && <Link className={path.startsWith('/admin/case-studies') ? 'active' : ''} href="/admin/case-studies"><FileText /><span>Case Studies</span></Link>}
         </nav>
       </aside>
       <div className="admin-main">
@@ -62,6 +65,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
             <button
               className="admin-btn"
               onClick={() => {
+                revokeCaseStudySession();
                 localStorage.clear();
                 router.replace("/admin/login");
               }}

@@ -1,3 +1,5 @@
+import { caseStudyAdminEnabled } from './case-study-feature';
+import { caseStudyBrowserClient } from './case-study-auth-client';
 export type ApiResult<T> = { data?: T; msg?: string; code?: string };
 
 export const ADMIN_API_BASE_URL = (
@@ -126,10 +128,15 @@ export const enquiryApi = {
 };
 
 export async function login(user_name: string, pass_word: string) {
-  return adminFetch<Record<string, unknown>>("/user/login", {
+  const result = await adminFetch<Record<string, unknown>>("/user/login", {
     method: "POST",
+    ...(caseStudyAdminEnabled() ? { credentials: 'include' as const } : {}),
     body: JSON.stringify({ user_name, pass_word }),
   });
+  if (result.msg === 'Success' && caseStudyAdminEnabled()) {
+    try { caseStudyBrowserClient().loggedIn(); } catch { /* Optional browser state cannot break legacy login. */ }
+  }
+  return result;
 }
 
 export const storageUrl = (image: string) =>

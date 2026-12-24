@@ -1,0 +1,48 @@
+/* Scoped to the new Case Study module. Other admin pages retain their existing layout. */
+body:has(.case-study-management, .case-study-editor) .admin-main { min-width: 0; }
+body:has(.case-study-management, .case-study-editor) .admin-topbar { flex-wrap: wrap; gap: 12px; }
+.case-study-management, .case-study-editor { width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; }
+.case-study-management .admin-card, .case-study-editor fieldset { min-width: 0; max-width: 100%; box-sizing: border-box; }
+.case-study-management .admin-header { flex-wrap: wrap; gap: 12px; }
+.case-study-filters { display: flex; align-items: end; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+.case-study-filters label { display: grid; flex: 1 1 150px; max-width: 240px; min-width: 0; gap: 6px; }
+.case-study-filters select { width: 100%; min-width: 0; }
+.case-study-management .case-study-table { table-layout: fixed; width: 100%; }
+/* Override shared nowrap, retaining Blog table typography, padding and borders. */
+.case-study-management .case-study-table th,
+.case-study-management .case-study-table td { box-sizing: border-box; min-width: 0; white-space: normal; overflow-wrap: anywhere; word-break: normal; vertical-align: top; }
+.case-study-table .case-study-column-title { width: 24%; }
+.case-study-table .case-study-column-client { width: 19%; }
+.case-study-table .case-study-column-category { width: 15%; }
+.case-study-table .case-study-column-status { width: 13%; }
+.case-study-table .case-study-column-order { width: 8%; }
+.case-study-table .case-study-column-actions { width: 21%; }
+.case-study-actions { display: flex; flex-wrap: wrap; align-items: start; gap: 8px; min-width: 0; }
+.case-study-actions .admin-btn { justify-content: center; padding: 8px 10px; font: inherit; text-transform: capitalize; min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.case-study-editor input, .case-study-editor textarea, .case-study-editor select { min-width: 0; max-width: 100%; box-sizing: border-box; }
+@media (max-width: 800px) {
+  /* Wrapped topbar controls must stay in flow above this module's heading. */
+  .admin-main:has(.case-study-management) > .admin-topbar { height: auto; min-height: 72px; padding-top: 16px; padding-bottom: 16px; box-sizing: border-box; }
+  .admin-main:has(.case-study-management) > .admin-topbar .admin-search { flex: 1 1 100%; width: 100%; min-width: 0; box-sizing: border-box; }
+  .admin-main:has(.case-study-management) > .admin-topbar .admin-user { flex: 1 1 100%; flex-wrap: wrap; min-width: 0; max-width: 100%; }
+  .admin-main:has(.case-study-management) > .admin-topbar .admin-user > span { flex: 1 1 140px; min-width: 0; overflow-wrap: anywhere; line-height: 1.5; }
+  .admin-main:has(.case-study-management) > .admin-topbar .admin-user > .admin-btn { flex: 0 0 auto; max-width: 100%; white-space: normal; }
+  .case-study-management > .admin-header { flex-direction: column; align-items: stretch; }
+  .case-study-management > .admin-header > .admin-title { min-width: 0; max-width: 100%; line-height: 1.25; overflow-wrap: anywhere; }
+  .case-study-management > .admin-header > .admin-btn { justify-content: center; max-width: 100%; white-space: normal; }
+}
+@media (max-width: 1200px) {
+  .case-study-management .case-study-table, .case-study-management .case-study-table tbody { display: block; }
+  .case-study-management .case-study-table colgroup { display: none; }
+  .case-study-management .case-study-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .case-study-management .case-study-table tbody { display: grid; gap: 16px; }
+  .case-study-management .case-study-table tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border: 1px solid var(--adm-border, #e5e7eb); border-radius: 8px; }
+  .case-study-management .case-study-table td { display: block; width: auto; min-width: 0; border-bottom: 0; }
+  .case-study-management .case-study-table td[data-label]::before { content: attr(data-label); display: block; color: var(--adm-muted, #666); font-size: 13px; margin-bottom: 5px; }
+  .case-study-management .case-study-table td:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .case-study-management .case-study-table tr { grid-template-columns: minmax(0, 1fr); }
+  .case-study-filters label { max-width: none; flex-basis: 100%; }
+  .case-study-actions .admin-btn { flex: 1 1 90px; }
+}

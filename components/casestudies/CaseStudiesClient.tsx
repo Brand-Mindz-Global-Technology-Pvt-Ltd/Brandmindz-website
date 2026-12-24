@@ -22,6 +22,9 @@ import arasanCaseStudyImage from "@/assets/case-studies/arasan.webp";
 import spacemanCaseStudyImage from "@/assets/case-studies/spaceman.webp";
 import wolfMagicCaseStudyImage from "@/assets/case-studies/wolfmagic.webp";
 
+import { type CaseStudy as CaseStudyRecord } from '@/lib/case-studies-isolated';
+import { caseStudyPresentation } from '@/lib/case-study-public-presentation';
+
 // Reusable Counter Component with ease-out intersection animation
 interface CounterProps {
   target: number;
@@ -77,7 +80,7 @@ interface CaseStudy {
   description: string;
   logoText: string;
   icon: React.ReactNode;
-  image?: StaticImageData;
+  image?: StaticImageData | string;
   metrics: {
     value: string;
     label: string;
@@ -316,16 +319,20 @@ const caseStudiesData: CaseStudy[] = [
   }
 ];
 
-export const CaseStudiesClient: React.FC = () => {
+export const CaseStudiesClient = ({ publishedRecords, imageBase = '' }: { publishedRecords?: CaseStudyRecord[]; imageBase?: string }) => {
+  const assets: Record<string, StaticImageData> = { 'assets/case-studies/trucktaxi.webp': truckTaxiCaseStudyImage, 'assets/case-studies/arasan.webp': arasanCaseStudyImage, 'assets/case-studies/spaceman.webp': spacemanCaseStudyImage, 'assets/case-studies/wolfmagic.webp': wolfMagicCaseStudyImage };
+  const studies: CaseStudy[] = publishedRecords ? publishedRecords.filter(r => r.status === 'published').map(record => caseStudyPresentation<StaticImageData | string, React.ReactNode>(record,
+    ref => assets[ref] || (/^\/storage\/uploads\/case-studies\/case_[a-f0-9-]+\.(png|jpg|gif|webp|avif)$/.test(ref) ? imageBase + ref : undefined),
+    category => category === 'Branding' || category === 'Designing' ? <FaPaintBrush /> : category === 'Development' ? <FaLaptopCode /> : category === 'E-Commerce listing' ? <FaShoppingCart /> : <FaChartLine />).listing) : caseStudiesData;
   const [activeTab, setActiveTab] = useState("All");
   const [activeSpotlightIndex, setActiveSpotlightIndex] = useState(0);
 
   const categories = ["All", "Branding", "Designing", "Development", "Digital Marketing", "E-Commerce listing"];
 
   const filteredCaseStudies = activeTab === "All"
-    ? caseStudiesData
-    : caseStudiesData.filter(cs => cs.category.toLowerCase().includes(activeTab.toLowerCase().split(' ')[0]));
-  const spotlightStudies = activeTab === "All" ? caseStudiesData : filteredCaseStudies;
+    ? studies
+    : studies.filter(cs => cs.category.toLowerCase().includes(activeTab.toLowerCase().split(' ')[0]));
+  const spotlightStudies = activeTab === "All" ? studies : filteredCaseStudies;
   const activeSpotlight = spotlightStudies[activeSpotlightIndex] ?? spotlightStudies[0];
 
   useEffect(() => {

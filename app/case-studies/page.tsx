@@ -7,6 +7,10 @@ import CaseStudyPopup from "@/components/casestudies/CaseStudyPopup";
 import Various from "@/components/home/Various";
 import "../../style/casestudies/casestudies.css";
 
+import { publicCaseStudiesEnabled, publishedCaseStudies, publicCaseStudyImageBase } from '@/lib/case-study-public-data';
+import { CaseStudyRefresh } from '@/components/casestudies/CaseStudyRefresh';
+export const dynamic = 'force-dynamic';
+
 // Page-specific premium SEO metadata
 export const metadata: Metadata = {
   title: "Case Studies | BrandMindz",
@@ -27,12 +31,16 @@ export const metadata: Metadata = {
   }
 };
 
-export default function CaseStudiesPage() {
+export default async function CaseStudiesPage() {
+  const enabled=publicCaseStudiesEnabled();
+  const records=enabled ? await publishedCaseStudies() : undefined;
+  const imageBase=enabled ? publicCaseStudyImageBase() : '';
   return (
     <>
       <Header />
       <main className="casestudies-main-container">
-        <CaseStudiesClient />
+        <CaseStudiesClient publishedRecords={records} imageBase={imageBase} />
+        {enabled && <CaseStudyRefresh />}
         <Various />
       </main>
       <Footer />
